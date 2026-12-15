@@ -1,0 +1,10 @@
+[tool.black]
+# notebooks/ is generated from notebooks/_src (see notebooks/README.md), and
+# analyze.py / analyze2.py are exec()'d by other scripts that split their
+# source text on exact strings, so all of these keep their original layout.
+extend-exclude = '''
+(
+    notebooks/
+  | scripts/new_trials_2026_11_14/analyze2?\.py
+)
+'''

@@ -1,35 +1,21 @@
-"""
-embeddings.py -- Shared sklearn-compatible transformer classes for pretrained embeddings.
+"""Shared FastText and BioWordVec transformers, so pickled pipelines load from 02a, 02b and demo/app.py.
 
-Imported by 02a, 02b, and demo/app.py so that pickled pipelines can be
-unpickled in any of those contexts without AttributeError.
-
-Both transformers access their models via module-level globals (FT_MODEL /
-BWV_MODEL) rather than storing them as constructor parameters. This is
-necessary because fasttext_pybind and gensim KeyedVectors objects are not
-deepcopy-safe (fasttext) or would bloat pickles (gensim), and sklearn's
-GridSearchCV calls deepcopy on the full pipeline before each fit.
-
-The globals are set by the calling script (02a / 02b) or by demo/app.py
-before the transformers are used.
+The models live in module globals (FT_MODEL, BWV_MODEL), set by the caller,
+not in constructor params: GridSearchCV deepcopies the pipeline, fasttext
+objects cannot be deepcopied, and gensim vectors would bloat the pickles.
 """
 
 import numpy as np
 from scipy.sparse import csr_matrix
 from sklearn.base import BaseEstimator, TransformerMixin
 
-# Module-level model references — set by the importing script before use.
-# Transformers read these at transform() time, never at __init__ time.
-FT_MODEL  = None   # gensim KeyedVectors — set by 02a or demo/app.py
-BWV_MODEL = None   # fasttext model      — set by 02b or demo/app.py
+# Set by the importing script; read at transform() time.
+FT_MODEL = None  # gensim KeyedVectors (02a, demo/app.py)
+BWV_MODEL = None  # fasttext model (02b, demo/app.py)
 
 
 class FastTextVectorizer(BaseEstimator, TransformerMixin):
-    """Average pretrained FastText word vectors across all tokens in a document.
-
-    Accesses FT_MODEL from this module's globals — not stored as a constructor
-    parameter — so sklearn can safely deepcopy the transformer during CV.
-    """
+    """Mean FastText vector per document, using the global FT_MODEL."""
 
     def __init__(self, dim=300):
         self.dim = dim
@@ -38,10 +24,10 @@ class FastTextVectorizer(BaseEstimator, TransformerMixin):
         return self
 
     def transform(self, X):
-        model   = FT_MODEL
+        model = FT_MODEL
         vectors = []
         for text in X:
-            words     = str(text).lower().split()
+            words = str(text).lower().split()
             word_vecs = []
             if model is not None:
                 for w in words:
@@ -57,13 +43,9 @@ class FastTextVectorizer(BaseEstimator, TransformerMixin):
 
 
 class BioWordVecVectorizer(BaseEstimator, TransformerMixin):
-    """Average pretrained BioWordVec word vectors across all tokens in a document.
+    """Mean BioWordVec vector per document, using the global BWV_MODEL.
 
-    Accesses BWV_MODEL from this module's globals — not stored as a constructor
-    parameter — so sklearn can safely deepcopy the transformer during CV.
-
-    Uses fasttext's get_word_vector() which handles OOV via character subword
-    n-grams, so no tokens are ever skipped.
+    get_word_vector() builds OOV words from subword n-grams, so no token is skipped.
     """
 
     def __init__(self, dim=200):
@@ -73,7 +55,7 @@ class BioWordVecVectorizer(BaseEstimator, TransformerMixin):
         return self
 
     def transform(self, X):
-        model   = BWV_MODEL
+        model = BWV_MODEL
         vectors = []
         for text in X:
             words = str(text).lower().split()

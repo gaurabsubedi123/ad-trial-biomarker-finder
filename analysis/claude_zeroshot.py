@@ -13,6 +13,7 @@ there is no AUC and no threshold: compare against Qwen at the default 0.5 cut.
 
 The key is read from ~/.anthropic_key unless ANTHROPIC_API_KEY is set.
 """
+
 import json
 import os
 import re
@@ -38,11 +39,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 # parameter is omitted, so they need it disabled explicitly; Haiku 4.5 has no
 # thinking unless asked. No temperature: these models reject it.
 MODELS = {
-    "claude-opus-5":    {"thinking": {"type": "disabled"}},
-    "claude-sonnet-5":  {"thinking": {"type": "disabled"}},
+    "claude-opus-5": {"thinking": {"type": "disabled"}},
+    "claude-sonnet-5": {"thinking": {"type": "disabled"}},
     "claude-haiku-4-5": {},
 }
-MAX_TOKENS = 50     # the answer is one word; room to see what else a model says
+MAX_TOKENS = 50  # the answer is one word; room to see what else a model says
 
 
 def load_prompt():
@@ -72,16 +73,16 @@ def load_data():
 
 def client():
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        os.environ["ANTHROPIC_API_KEY"] = (Path.home() / ".anthropic_key").read_text().strip()
+        os.environ["ANTHROPIC_API_KEY"] = (
+            (Path.home() / ".anthropic_key").read_text().strip()
+        )
     return anthropic.Anthropic(max_retries=5)
 
 
 def parse(text):
-    """First word of the reply: 1 for Yes, 0 for No, -1 for anything else.
+    """First word of the reply: 1 for Yes, 0 for No, -1 (an error) otherwise.
 
-    Qwen was scored on its first generated token, so the first word is the
-    matching rule; any explanation that follows is ignored. A reply that does
-    not open with Yes or No is never guessed and counts as an error.
+    Matches how Qwen was scored, on its first generated token.
     """
     t = re.sub(r"[^a-z]", " ", text.lower()).split()
     if t and t[0] in ("yes", "no"):
@@ -90,39 +91,56 @@ def parse(text):
 
 
 def params(model, text):
-    return dict(model=model, max_tokens=MAX_TOKENS,
-                messages=[{"role": "user", "content": prompt(text)}], **MODELS[model])
+    return dict(
+        model=model,
+        max_tokens=MAX_TOKENS,
+        messages=[{"role": "user", "content": prompt(text)}],
+        **MODELS[model],
+    )
 
 
 def reply_fields(msg):
     text = "".join(b.text for b in msg.content if b.type == "text").strip()
-    return {"reply": text, "pred": parse(text), "stop_reason": msg.stop_reason,
-            "in_tok": msg.usage.input_tokens, "out_tok": msg.usage.output_tokens}
+    return {
+        "reply": text,
+        "pred": parse(text),
+        "stop_reason": msg.stop_reason,
+        "in_tok": msg.usage.input_tokens,
+        "out_tok": msg.usage.output_tokens,
+    }
 
 
-# ---------------------------------------------------------------- pilot
+# pilot
 def pilot(n=20):
     df, tr, _ = load_data()
     rng = np.random.default_rng(7)
-    rows = rng.choice(tr, n, replace=False)          # training records only
+    rows = rng.choice(tr, n, replace=False)  # training records only
     c, out = client(), []
     for model in MODELS:
         for r in rows:
             msg = c.messages.create(**params(model, df.text[r]))
-            out.append({"model": model, "row": int(r), "y": int(df.has_biomarker[r]),
-                        **reply_fields(msg)})
+            out.append(
+                {
+                    "model": model,
+                    "row": int(r),
+                    "y": int(df.has_biomarker[r]),
+                    **reply_fields(msg),
+                }
+            )
     p = pd.DataFrame(out)
     p.to_csv(OUT / "pilot.csv", index=False)
     for model, g in p.groupby("model", sort=False):
         ok = g.pred >= 0
-        print(f"{model:18s} parsed {ok.sum()}/{len(g)}  correct {(g.pred == g.y).sum()}/{len(g)}  "
-              f"tokens in {g.in_tok.mean():.0f} out {g.out_tok.mean():.1f} per call")
+        print(
+            f"{model:18s} parsed {ok.sum()}/{len(g)}  correct {(g.pred == g.y).sum()}/{len(g)}  "
+            f"tokens in {g.in_tok.mean():.0f} out {g.out_tok.mean():.1f} per call"
+        )
         for _, x in g[~ok].iterrows():
             print(f"   unparsed row {x.row}: {x.reply[:80]!r} ({x.stop_reason})")
     print("\nprompt sent (first record):\n" + prompt(df.text[rows[0]]))
 
 
-# ---------------------------------------------------------------- batch
+# batch
 def jobs():
     """(custom_id, model, text): every record once, then the test set a second time."""
     df, _, te = load_data()
@@ -134,11 +152,18 @@ def jobs():
 
 
 def submit():
-    reqs = [Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**params(m, t)))
-            for cid, m, t in jobs()]
+    reqs = [
+        Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**params(m, t)))
+        for cid, m, t in jobs()
+    ]
     batch = client().messages.batches.create(requests=reqs)
-    meta = {"batch_id": batch.id, "submitted": date.today().isoformat(),
-            "n_requests": len(reqs), "models": list(MODELS), "max_tokens": MAX_TOKENS}
+    meta = {
+        "batch_id": batch.id,
+        "submitted": date.today().isoformat(),
+        "n_requests": len(reqs),
+        "models": list(MODELS),
+        "max_tokens": MAX_TOKENS,
+    }
     (OUT / "batch.json").write_text(json.dumps(meta, indent=2))
     print(f"submitted {len(reqs)} requests as {batch.id}")
 
@@ -166,18 +191,22 @@ def collect():
 
 
 # Standard (non-batch) prices, $ per million tokens, for the running cost line.
-PRICE = {"claude-opus-5": (5, 25), "claude-sonnet-5": (2, 10), "claude-haiku-4-5": (1, 5)}
+PRICE = {
+    "claude-opus-5": (5, 25),
+    "claude-sonnet-5": (2, 10),
+    "claude-haiku-4-5": (1, 5),
+}
 
 
 def direct(workers=8):
     """Same requests as the batch, sent one by one at standard price.
 
-    Every reply is appended to direct_replies.jsonl the moment it arrives, and
-    a restart skips anything already answered, so an interruption never pays
-    for the same request twice.
+    Replies are appended to direct_replies.jsonl as they arrive and a restart
+    skips anything already answered, so nothing is paid for twice.
     """
     from concurrent.futures import ThreadPoolExecutor, as_completed
     from threading import Lock
+
     log = OUT / "direct_replies.jsonl"
     done = set()
     if log.exists():
@@ -192,10 +221,17 @@ def direct(workers=8):
     def one(job):
         cid, model, text = job
         try:
-            rec = {"custom_id": cid, "result": "succeeded",
-                   **reply_fields(c.messages.create(**params(model, text)))}
-        except anthropic.APIError as e:              # retries are exhausted by now
-            rec = {"custom_id": cid, "result": "errored", "error": f"{type(e).__name__}: {e}"}
+            rec = {
+                "custom_id": cid,
+                "result": "succeeded",
+                **reply_fields(c.messages.create(**params(model, text))),
+            }
+        except anthropic.APIError as e:  # retries are exhausted by now
+            rec = {
+                "custom_id": cid,
+                "result": "errored",
+                "error": f"{type(e).__name__}: {e}",
+            }
         with lock:
             with log.open("a") as f:
                 f.write(json.dumps(rec) + "\n")
@@ -204,29 +240,41 @@ def direct(workers=8):
                 cost[0] += (rec["in_tok"] * pin + rec["out_tok"] * pout) / 1e6
             n[0] += 1
             if n[0] % 250 == 0 or n[0] == len(todo):
-                print(f"  {n[0]}/{len(todo)} sent, cost so far ${cost[0]:.2f}", flush=True)
+                print(
+                    f"  {n[0]}/{len(todo)} sent, cost so far ${cost[0]:.2f}", flush=True
+                )
         return rec["result"]
 
     with ThreadPoolExecutor(workers) as ex:
         results = [f.result() for f in as_completed(ex.submit(one, j) for j in todo)]
-    print(f"this session: {results.count('succeeded')} succeeded, "
-          f"{results.count('errored')} errored, ${cost[0]:.2f}")
+    print(
+        f"this session: {results.count('succeeded')} succeeded, "
+        f"{results.count('errored')} errored, ${cost[0]:.2f}"
+    )
 
     recs = {}
-    for line in log.read_text().splitlines():        # last record per id wins
+    for line in log.read_text().splitlines():  # last record per id wins
         rec = json.loads(line)
         if rec["result"] == "succeeded" or rec["custom_id"] not in recs:
             recs[rec["custom_id"]] = rec
     rows = []
     for cid, rec in recs.items():
         model, run, r = cid.split("__")
-        rows.append({"model": model, "run": run, "row": int(r),
-                     **{k: v for k, v in rec.items() if k != "custom_id"}})
+        rows.append(
+            {
+                "model": model,
+                "run": run,
+                "row": int(r),
+                **{k: v for k, v in rec.items() if k != "custom_id"},
+            }
+        )
     raw = pd.DataFrame(rows).sort_values(["model", "run", "row"])
     raw.to_csv(OUT / "raw_replies.csv", index=False)
     missing = raw.result.ne("succeeded").sum()
     if missing:
-        print(f"{missing} requests still errored; run 'direct' again to retry only those")
+        print(
+            f"{missing} requests still errored; run 'direct' again to retry only those"
+        )
         return
     score(raw)
 
@@ -245,17 +293,29 @@ def score(raw):
     for model in MODELS:
         p1, p2 = pred[model, "run1"], pred[model, "run2"]
         flagged = int((p1 < 0).sum())
-        wrong = int(((p1 != y[te]) & (p1 >= 0)).sum()) + flagged   # an unparsed reply counts as an error
+        wrong = (
+            int(((p1 != y[te]) & (p1 >= 0)).sum()) + flagged
+        )  # an unparsed reply counts as an error
         fn = int(((y[te] == 1) & (p1 == 0)).sum())
         fp = int(((y[te] == 0) & (p1 == 1)).sum())
         agree = float((p1 == p2).mean())
         g = raw[(raw.model == model) & (raw.run == "run1")].set_index("row")
         pa = g.pred.reindex(tr).fillna(-1).astype(int).values
         wrong_tr = int((pa != y[tr]).sum())
-        lines.append({"Model": model, "test_errors": wrong, "missed_biomarkers": fn,
-                      "false_alarms": fp, "unparsed": flagged, "run_agreement": round(agree, 4),
-                      "train_errors_of_1559": wrong_tr})
-        qwen[f"{model} (zero-shot)"] = np.where(p1 < 0, 1 - y[te], p1)   # unparsed scored as wrong
+        lines.append(
+            {
+                "Model": model,
+                "test_errors": wrong,
+                "missed_biomarkers": fn,
+                "false_alarms": fp,
+                "unparsed": flagged,
+                "run_agreement": round(agree, 4),
+                "train_errors_of_1559": wrong_tr,
+            }
+        )
+        qwen[f"{model} (zero-shot)"] = np.where(
+            p1 < 0, 1 - y[te], p1
+        )  # unparsed scored as wrong
     tab = pd.DataFrame(lines)
     q = int((qwen["Qwen2.5-7B-Instruct"] != qwen.y_true).sum())
     print(tab.to_string(index=False))
@@ -265,4 +325,6 @@ def score(raw):
 
 
 if __name__ == "__main__":
-    {"pilot": pilot, "submit": submit, "collect": collect, "direct": direct}[sys.argv[1]]()
+    {"pilot": pilot, "submit": submit, "collect": collect, "direct": direct}[
+        sys.argv[1]
+    ]()

@@ -1,27 +1,26 @@
+"""Training-free baselines: the AT(N) keyword rule (keyword_count > 0, from
+01_prepare_dataset.py) and the majority class of the training partition.
+
+Bootstrap CIs match 07_consolidated_evaluation (percentile, 2000 resamples,
+seed 20260828). Writes $BMO_RUN_DIR/tables/baselines.csv.
 """
-Reference baselines for the BMO re-run: the training-free AT(N) keyword rule and
-the majority-class floor.
 
-Both are deterministic functions of the prepared corpus, so no training is
-involved. The keyword rule reuses `keyword_count`, written by
-src/01_prepare_dataset.py from the AT(N) term list defined there; a record is
-flagged positive when it contains at least one term. The majority-class floor
-predicts the majority label of the training partition for every record.
-
-Bootstrap intervals replicate 07_consolidated_evaluation exactly: percentile
-method, 2000 resamples, seed 20260828, resampling test records.
-
-Writes $BMO_RUN_DIR/tables/baselines.csv
-"""
 import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import (f1_score, precision_score, recall_score,
-                             confusion_matrix, accuracy_score)
+from sklearn.metrics import (
+    f1_score,
+    precision_score,
+    recall_score,
+    confusion_matrix,
+    accuracy_score,
+)
 
-RUN = Path(os.environ.get("BMO_RUN_DIR", "/mnt/subedi-research/projects/bmo_rerun_2026"))
+RUN = Path(
+    os.environ.get("BMO_RUN_DIR", "/mnt/subedi-research/projects/bmo_rerun_2026")
+)
 N_BOOT, RNG_SEED = 2000, 20260828
 
 ds = pd.read_csv(RUN / "outputs/dataset/labeled_dataset.csv")
@@ -43,7 +42,8 @@ preds = {
 
 def boot_ci(y_true, y_pred, n=N_BOOT, seed=RNG_SEED):
     rng = np.random.default_rng(seed)
-    y_true = np.asarray(y_true); y_pred = np.asarray(y_pred)
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
     idx = np.arange(len(y_true))
     w, b = [], []
     for _ in range(n):
@@ -60,21 +60,35 @@ rows = []
 for name, yhat in preds.items():
     tn, fp, fn, tp = confusion_matrix(y, yhat, labels=[0, 1]).ravel()
     wlo, whi, blo, bhi = boot_ci(y, yhat)
-    rows.append(dict(
-        System=name, Tier="Baseline",
-        weighted_f1=round(f1_score(y, yhat, average="weighted", zero_division=0), 6),
-        biomarker_f1=round(f1_score(y, yhat, pos_label=1, zero_division=0), 6),
-        precision=round(precision_score(y, yhat, pos_label=1, zero_division=0), 6),
-        recall=round(recall_score(y, yhat, pos_label=1, zero_division=0), 6),
-        accuracy=round(accuracy_score(y, yhat), 6),
-        TN=int(tn), FP=int(fp), FN=int(fn), TP=int(tp),
-        errors=int(fp + fn), n=int(len(y)),
-        wf1_lo=round(wlo, 6), wf1_hi=round(whi, 6),
-        bf1_lo=round(blo, 6), bf1_hi=round(bhi, 6),
-        Note="training-free; deterministic given the corpus"))
-    print(f"  {name:28} wF1={rows[-1]['weighted_f1']:.4f} "
-          f"[{wlo:.4f}, {whi:.4f}]  errors={rows[-1]['errors']} "
-          f"(FP {fp} / FN {fn})")
+    rows.append(
+        dict(
+            System=name,
+            Tier="Baseline",
+            weighted_f1=round(
+                f1_score(y, yhat, average="weighted", zero_division=0), 6
+            ),
+            biomarker_f1=round(f1_score(y, yhat, pos_label=1, zero_division=0), 6),
+            precision=round(precision_score(y, yhat, pos_label=1, zero_division=0), 6),
+            recall=round(recall_score(y, yhat, pos_label=1, zero_division=0), 6),
+            accuracy=round(accuracy_score(y, yhat), 6),
+            TN=int(tn),
+            FP=int(fp),
+            FN=int(fn),
+            TP=int(tp),
+            errors=int(fp + fn),
+            n=int(len(y)),
+            wf1_lo=round(wlo, 6),
+            wf1_hi=round(whi, 6),
+            bf1_lo=round(blo, 6),
+            bf1_hi=round(bhi, 6),
+            Note="training-free; deterministic given the corpus",
+        )
+    )
+    print(
+        f"  {name:28} wF1={rows[-1]['weighted_f1']:.4f} "
+        f"[{wlo:.4f}, {whi:.4f}]  errors={rows[-1]['errors']} "
+        f"(FP {fp} / FN {fn})"
+    )
 
 out = pd.DataFrame(rows)
 dest = RUN / "tables/baselines.csv"

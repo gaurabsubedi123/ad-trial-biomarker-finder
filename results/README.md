@@ -19,7 +19,8 @@ Known issues, documented rather than corrected:
 
 ## `rerun_2026-08-28/`
 
-The full re-run reported in the journal manuscript. 40 systems, including four
+The full re-run on which the journal manuscript builds. 40 systems (the manuscript adds Qwen3.8-27B, the Claude
+and Grok models and later experiments, in the other folders here), including four
 encoders (SciBERT, DeBERTa-v3, ModernBERT, BiomedBERT-large) and two
 instruction-tuned models (Qwen2.5-7B-Instruct, OpenBioLLM-8B) not present in the
 poster run.

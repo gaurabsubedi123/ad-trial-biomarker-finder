@@ -93,7 +93,7 @@ def run(preds: pd.DataFrame, y, tag, note):
     ax.set_yticklabels(lab, fontsize=6.5)
     ax.set_title(
         f"McNemar pairwise significance - {tag}\n"
-        f"colour = $-\\log_{{10}}(p)$; Bonferroni threshold "
+        "colour = $-\\log_{10}(p)$; Bonferroni threshold "
         f"$-\\log_{{10}}$ = {-np.log10(bonf):.2f}",
         fontsize=10,
         loc="left",
@@ -166,7 +166,8 @@ for c in cols:
 print("\n--- test-set threshold verification (0.5) ---")
 if mismatch:
     print(
-        f"{len(mismatch)} of {len(cols)} systems do NOT reproduce their published matrix:"
+        f"{len(mismatch)} of {len(cols)} systems do NOT reproduce their published"
+        " matrix:"
     )
     for m, got, want in mismatch:
         print(f"  {m:<34} got TN/FP/FN/TP={got}  published={want}")

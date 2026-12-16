@@ -1,4 +1,5 @@
-"""Compare trial-grouped CV models (eligibility_cv.py) with the outcome-trained models on the same newer-trial lines.
+"""Compare trial-grouped CV models (eligibility_cv.py) with the outcome-trained models on the same
+newer-trial lines.
 
 Misses are paired line by line and tested with an exact McNemar test, Holm-corrected
 within each table. Writes CV_DIR/comparison.csv and biomedbert_B_eligibility_misses.csv.
@@ -100,7 +101,8 @@ pd.set_option("display.width", 250)
 print(out.drop(columns=["p_vs_deployed_misses"]).to_string(index=False))
 pf = pd.read_csv(cv / "per_fold.csv")
 print(
-    "\nVariant B on the paper's 341 held-out outcomes, per fold (deployed model: 0 missed, 2 FP):"
+    "\nVariant B on the paper's 341 held-out outcomes, per fold (deployed model: 0"
+    " missed, 2 FP):"
 )
 print(
     pf[pf.variant == "B"][["model", "fold", "heldout_missed", "heldout_fp"]].to_string(

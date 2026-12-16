@@ -1,6 +1,9 @@
-"""On grundy: Qwen3.8-27B (reasoning off), exactly the paper's protocol (prompt 'direct', first-token Yes/No,
-cut-offs 0.5 and 0.10), on the newer-trial lines. Gate: must reproduce 6 / 2 held-out misses and 0 false positives.
-Usage (env.sh sourced so BMO_RUN_DIR is set): score_qwen.py repo_analysis_dir outcomes.csv eligibility.csv outdir
+"""On grundy: Qwen3.8-27B (reasoning off), exactly the paper's protocol (prompt 'direct',
+first-token Yes/No,
+cut-offs 0.5 and 0.10), on the newer-trial lines. Gate: must reproduce 6 / 2 held-out misses and 0
+false positives.
+Usage (env.sh sourced so BMO_RUN_DIR is set): score_qwen.py repo_analysis_dir outcomes.csv
+eligibility.csv outdir
 """
 
 import sys, re, numpy as np, pandas as pd

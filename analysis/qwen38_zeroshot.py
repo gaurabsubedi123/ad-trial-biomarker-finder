@@ -210,7 +210,8 @@ def check(tok, model, tune_texts, tune_labels):
         content = PROMPT_VARIANTS["direct"].format(task=TASK, text=str(tune_texts[k]))
         p = build_prompt(tok, content)
         print(
-            f"\n--- record {k} (label {tune_labels[k]}) --- prompt ends with:\n{p[-160:]!r}"
+            f"\n--- record {k} (label {tune_labels[k]}) --- prompt ends"
+            f" with:\n{p[-160:]!r}"
         )
         enc = tok([p], return_tensors="pt").to(input_device(model))
         with torch.no_grad():

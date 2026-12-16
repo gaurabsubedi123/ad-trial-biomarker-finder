@@ -170,8 +170,8 @@ def main():
     k = int((err.errors <= 5).sum())
     top = d[d.system_A.isin(order[:k]) & d.system_B.isin(order[:k])]
     print(
-        f"45 systems, {len(d)} pairs: {int(d.sig_raw.sum())} raw, {int(d.sig_holm.sum())} Holm, "
-        f"{int(d.sig_fdr.sum())} BH"
+        f"45 systems, {len(d)} pairs: {int(d.sig_raw.sum())} raw,"
+        f" {int(d.sig_holm.sum())} Holm, {int(d.sig_fdr.sum())} BH"
     )
     print(
         f"leading group (<= 5 errors): {k} systems, {len(top)} pairs, "

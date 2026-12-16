@@ -1,4 +1,5 @@
-"""Compare systems on the newer-trial lines: false negatives first, McNemar on biomarker lines vs BiomedBERT-large."""
+"""Compare systems on the newer-trial lines: false negatives first, McNemar on biomarker lines vs
+BiomedBERT-large."""
 
 import sys, re, pandas as pd, numpy as np
 from scipy.stats import beta, binomtest
@@ -39,8 +40,7 @@ for part in sys.argv[1:]:
     systems = [
         c
         for c in d.columns
-        if c
-        in (
+        if c in (
             "BiomedBERT-large",
             "BioLinkBERT",
             "SciBERT",

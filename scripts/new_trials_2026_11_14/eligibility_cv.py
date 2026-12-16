@@ -1,6 +1,7 @@
 """Does training on eligibility criteria close the eligibility gap?
 
-Trial-grouped 5-fold CV on the eligibility lines of the 268 newer trials (drug-level lines set aside).
+Trial-grouped 5-fold CV on the eligibility lines of the 268 newer trials (drug-level lines set
+aside).
 Per fold, A trains on eligibility lines only and B on the paper's 1,559 training outcomes plus the
 same lines; B is also scored on the 341 held-out outcomes and the held-out fold's outcome lines.
 Each model keeps its paper recipe (threshold 0.5); nothing is tuned on these lines.
@@ -198,7 +199,8 @@ def main():
     ).apply(clean_text)
     oc = oc[~drug(oc.model_input)].reset_index(drop=True)
     print(
-        f"eligibility {len(el)} lines / {int(el.label.sum())} biomarker; outcomes {len(oc)} / {int(oc.label.sum())}",
+        f"eligibility {len(el)} lines / {int(el.label.sum())} biomarker; outcomes"
+        f" {len(oc)} / {int(oc.label.sum())}",
         flush=True,
     )
     assert (len(el), int(el.label.sum()), len(oc), int(oc.label.sum())) == (

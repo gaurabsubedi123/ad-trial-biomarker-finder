@@ -1,4 +1,5 @@
-"""On grundy: score the 9 fine-tuned models and TF-IDF + logistic regression on the newer-trial lines.
+"""On grundy: score the 9 fine-tuned models and TF-IDF + logistic regression on the newer-trial
+lines.
 Each model must first reproduce its published held-out false negatives / false positives exactly.
 Usage: score_trained.py run_dir outcomes.csv eligibility.csv outdir"""
 
@@ -83,7 +84,7 @@ def bert_probs(d, texts, bs=64):
 
 lr = joblib.load(RUN / "export/bmo-fast/pipeline.joblib")
 models = {
-    n: (lambda t, n=n: bert_probs(RUN / "models/transformers" / n, t))
+    n: lambda t, n=n: bert_probs(RUN / "models/transformers" / n, t)
     for n in PUBLISHED
     if n != "TF-IDF + logistic regression"
 }
@@ -93,7 +94,8 @@ for name, f in models.items():
     fn, fp = int(((yt == 1) & ~p).sum()), int(((yt == 0) & p).sum())
     ok = (fn, fp) == PUBLISHED[name]
     print(
-        f"{name}: held-out missed {fn}, false positives {fp} -> {'REPRODUCED' if ok else 'MISMATCH'}",
+        f"{name}: held-out missed {fn}, false positives {fp} ->"
+        f" {'REPRODUCED' if ok else 'MISMATCH'}",
         flush=True,
     )
     assert ok, name

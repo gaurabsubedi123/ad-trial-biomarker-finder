@@ -1,4 +1,5 @@
-"""Shared FastText and BioWordVec transformers, so pickled pipelines load from 02a, 02b and demo/app.py.
+"""Shared FastText and BioWordVec transformers, so pickled pipelines load from 02a, 02b and
+demo/app.py.
 
 The models live in module globals (FT_MODEL, BWV_MODEL), set by the caller,
 not in constructor params: GridSearchCV deepcopies the pipeline, fasttext

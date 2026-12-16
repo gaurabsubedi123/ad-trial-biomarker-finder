@@ -114,7 +114,10 @@ def main():
 
     n_sys = len(names)
     lines = [
-        f"systems: {n_sys} ({', '.join(f'{f} {sum(v == f for v in fam.values())}' for f in ('classical', 'encoder', 'prompted'))})",
+        (
+            f"systems: {n_sys}"
+            f" ({', '.join(f'{f} {sum(v == f for v in fam.values())}' for f in ('classical', 'encoder', 'prompted'))})"
+        ),
         f"held-out records: {len(y)}; biomarker {int(y.sum())}",
     ]
     never = int((per.n_wrong == 0).sum())
@@ -163,8 +166,8 @@ def main():
     for i, r in top.iterrows():
         k = int(E.loc[i, lead].sum())
         lines.append(
-            f"  r{r.row} y={r.y_true} {r.modality:22s} leading {k}/{len(lead)} all {r.n_wrong}/{n_sys}: "
-            f"{str(r.text)[:110]}"
+            f"  r{r.row} y={r.y_true} {r.modality:22s} leading {k}/{len(lead)} all"
+            f" {r.n_wrong}/{n_sys}: {str(r.text)[:110]}"
         )
     txt = "\n".join(lines)
     (OUT / "summary.txt").write_text(txt + "\n")

@@ -62,29 +62,35 @@ print(
 )
 print(f"  transformer mean     : {bert.Latency_ms_median.mean():8.3f} ms/record")
 print(
-    f"\n  SVM+BioWordVec is {pmb.Latency_ms_median/svm.Latency_ms_median:.0f}x faster "
-    f"than PubMedBERT per record ({bert.Latency_ms_median.mean()/svm.Latency_ms_median:.0f}x vs the transformer mean)"
+    f"\n  SVM+BioWordVec is {pmb.Latency_ms_median/svm.Latency_ms_median:.0f}x faster"
+    " than PubMedBERT per record"
+    f" ({bert.Latency_ms_median.mean()/svm.Latency_ms_median:.0f}x vs the transformer"
+    " mean)"
 )
 print(
-    f'  Model on disk: {sz.get("SVM (BioWordVec)",0):.1f} MB vs {sz.get("PubMedBERT",0):.0f} MB '
-    f'({sz.get("PubMedBERT",1)/max(sz.get("SVM (BioWordVec)",1),1e-9):.0f}x smaller)'
+    f'  Model on disk: {sz.get("SVM (BioWordVec)",0):.1f} MB vs'
+    f' {sz.get("PubMedBERT",0):.0f} MB'
+    f' ({sz.get("PubMedBERT",1)/max(sz.get("SVM (BioWordVec)",1),1e-9):.0f}x smaller)'
 )
 print('\nAgainst the poster claim "~50 ms vs ~2-4 s" (~50x):')
 print(
-    f"  measured SVM  {svm.Latency_ms_median:.2f} ms  -> poster overstated it {50/svm.Latency_ms_median:.0f}x"
+    f"  measured SVM  {svm.Latency_ms_median:.2f} ms  -> poster overstated it"
+    f" {50/svm.Latency_ms_median:.0f}x"
 )
 print(
     f"  measured BERT {pmb.Latency_ms_median:.0f} ms   -> poster overstated it "
     f"{3000/pmb.Latency_ms_median:.0f}x (vs a 3 s midpoint)"
 )
 print(
-    f"  true ratio {pmb.Latency_ms_median/svm.Latency_ms_median:.0f}x, not 50x - the poster "
-    f"understated the advantage"
+    f"  true ratio {pmb.Latency_ms_median/svm.Latency_ms_median:.0f}x, not 50x - the"
+    " poster understated the advantage"
 )
 print("\nWhole-corpus (1,900 records):")
 print(
-    f"  SVM+BioWordVec, 1 CPU thread : {svm.Corpus_1900_s:.2f} s  (+55 s one-off embedding load, 299 s cold)"
+    f"  SVM+BioWordVec, 1 CPU thread : {svm.Corpus_1900_s:.2f} s  (+55 s one-off"
+    " embedding load, 299 s cold)"
 )
 print(
-    f"  transformers, L40 GPU batch32: {bert.Corpus_1900_s.mean():.2f} s  (+~5 s model load)"
+    f"  transformers, L40 GPU batch32: {bert.Corpus_1900_s.mean():.2f} s  (+~5 s model"
+    " load)"
 )

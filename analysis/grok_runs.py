@@ -106,8 +106,8 @@ def call(model, text, k):
                 "stop_reason": ch.get("finish_reason"),
                 "in_tok": u.get("prompt_tokens"),
                 "out_tok": u.get("completion_tokens"),
-                "reasoning_tok": (u.get("completion_tokens_details") or {}).get(
-                    "reasoning_tokens"
+                "reasoning_tok": (
+                    (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
                 ),
                 "cost": (u.get("cost_in_usd_ticks") or 0) / 1e10,
                 "model_version": d.get("model"),
@@ -174,9 +174,10 @@ def pilot(n=20):
     for m, g in p.groupby("model", sort=False):
         ok = g.pred >= 0
         print(
-            f"{m:30s} parsed {ok.sum()}/{len(g)} correct {(g.pred == g.y).sum()}/{len(g)}  "
-            f"in {g.in_tok.mean():.0f} out {g.out_tok.mean():.0f} reasoning {g.reasoning_tok.fillna(0).mean():.0f}  "
-            f"${g.cost.mean():.5f}/call  -> full run ~${g.cost.mean() * 4995:.2f}"
+            f"{m:30s} parsed {ok.sum()}/{len(g)} correct"
+            f" {(g.pred == g.y).sum()}/{len(g)}  in {g.in_tok.mean():.0f} out"
+            f" {g.out_tok.mean():.0f} reasoning {g.reasoning_tok.fillna(0).mean():.0f} "
+            f" ${g.cost.mean():.5f}/call  -> full run ~${g.cost.mean() * 4995:.2f}"
         )
         for _, x in g[~ok].iterrows():
             print(f"   unparsed row {x.row}: {x.reply[:80]!r} ({x.stop_reason})")

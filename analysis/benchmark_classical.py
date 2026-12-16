@@ -31,7 +31,8 @@ WARMUP = 10
 import joblib, sklearn
 
 print(
-    f"python {sys.version.split()[0]} | sklearn {sklearn.__version__} | numpy {np.__version__}"
+    f"python {sys.version.split()[0]} | sklearn {sklearn.__version__} | numpy"
+    f" {np.__version__}"
 )
 
 df = pd.read_csv(f"{R}/dataset/labeled_dataset.csv")

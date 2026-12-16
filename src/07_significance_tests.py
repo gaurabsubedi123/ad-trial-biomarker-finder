@@ -169,11 +169,11 @@ out_csv = os.path.join(OUT_FINAL, "significance_tests.csv")
 results_df.to_csv(out_csv, index=False)
 print(f"\nSaved significance tests to {out_csv}")
 print(
-    f"Significant pairs (p<0.05):        "
+    "Significant pairs (p<0.05):        "
     f"{results_df['Significant_p05'].sum()} / {N_PAIRS}"
 )
 print(
-    f"Significant pairs (Bonferroni):     "
+    "Significant pairs (Bonferroni):     "
     f"{results_df['Significant_Bonferroni'].sum()} / {N_PAIRS}"
 )
 
@@ -211,9 +211,9 @@ sns.heatmap(
     cbar_kws={"label": "−log₁₀(p-value)"},
 )
 ax.set_title(
-    f"McNemar's Test - Pairwise Significance\n"
+    "McNemar's Test - Pairwise Significance\n"
     f"(−log₁₀ scale; Bonferroni threshold = {bonf_logp:.1f}; "
-    f"green = more significant)",
+    "green = more significant)",
     fontsize=11,
 )
 plt.xticks(rotation=45, ha="right", fontsize=8)
@@ -234,12 +234,10 @@ with open(summary_path, "w") as f:
     f.write(f"Models:  {n_models}\n")
     f.write(f"Pairs:   {N_PAIRS}\n")
     f.write(f"Method:  Exact McNemar when min(b,c)<25, asymptotic otherwise\n")
-    f.write(f"Alpha:   {ALPHA} (uncorrected) | " f"{BONFERRONI:.6f} (Bonferroni)\n\n")
+    f.write(f"Alpha:   {ALPHA} (uncorrected) | {BONFERRONI:.6f} (Bonferroni)\n\n")
+    f.write(f"Significant (p<0.05):      {results_df['Significant_p05'].sum()} pairs\n")
     f.write(
-        f"Significant (p<0.05):      " f"{results_df['Significant_p05'].sum()} pairs\n"
-    )
-    f.write(
-        f"Significant (Bonferroni):  "
+        "Significant (Bonferroni):  "
         f"{results_df['Significant_Bonferroni'].sum()} pairs\n\n"
     )
 
@@ -259,8 +257,7 @@ with open(summary_path, "w") as f:
     f.write("KEY COMPARISONS\n")
     f.write("-" * 70 + "\n")
     f.write(
-        f"{'Model 1':<25} {'Model 2':<25} {'p-value':>10} "
-        f"{'Bonf.':>8} {'Winner':<20}\n"
+        f"{'Model 1':<25} {'Model 2':<25} {'p-value':>10} {'Bonf.':>8} {'Winner':<20}\n"
     )
     f.write("-" * 70 + "\n")
     for m1_name, m2_name in key_pairs:

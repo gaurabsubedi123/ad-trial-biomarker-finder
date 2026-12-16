@@ -23,8 +23,8 @@ d = np.abs(p1 - saved.p_yes.values)
 flip05 = int(((p1 >= 0.5) != (saved.p_yes.values >= 0.5)).sum())
 flip10 = int(((p1 >= 0.1) != (saved.p_yes.values >= 0.1)).sum())
 print(
-    f"all 341 test records, batch 1 vs saved batch 8: max |dp| {d.max():.4g}, mean {d.mean():.3g}, "
-    f"records with |dp|>0.01: {(d > 0.01).sum()}"
+    f"all 341 test records, batch 1 vs saved batch 8: max |dp| {d.max():.4g}, mean"
+    f" {d.mean():.3g}, records with |dp|>0.01: {(d > 0.01).sum()}"
 )
 print(f"decision flips at 0.5: {flip05}, at 0.1 (tuned): {flip10}")
 e1 = int(((p1 >= 0.5).astype(int) != labels_te).sum())

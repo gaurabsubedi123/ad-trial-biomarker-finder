@@ -719,11 +719,16 @@ print(f"Saved confusion matrices -> {cm_path}")
 report_lines = [
     "=" * 70,
     "TEST SET EVALUATION - ALL 15 MODELS",
-    f"Test set: {n_test} samples | {n_pos} positive ({n_pos/n_test*100:.1f}%) | "
-    f"{n_neg} negative ({n_neg/n_test*100:.1f}%)",
+    (
+        f"Test set: {n_test} samples | {n_pos} positive ({n_pos/n_test*100:.1f}%) | "
+        f"{n_neg} negative ({n_neg/n_test*100:.1f}%)"
+    ),
     "=" * 70,
     "",
-    f"{'Model':<26} {'Tier':<18} {'W-F1':>7} {'Macro-F1':>9} {'BM-F1':>7} {'NoBM-F1':>8} {'AUC':>7}",
+    (
+        f"{'Model':<26} {'Tier':<18} {'W-F1':>7} {'Macro-F1':>9} {'BM-F1':>7}"
+        f" {'NoBM-F1':>8} {'AUC':>7}"
+    ),
     "-" * 86,
 ]
 
@@ -739,7 +744,8 @@ for mname in model_order:
     auc = row["AUC"]
     auc_s = f"{auc:.4f}" if not np.isnan(auc) else "  N/A "
     report_lines.append(
-        f"{mname:<26} {tier:<18} {wf1:>7.4f} {mf1:>9.4f} {bmf1:>7.4f} {nobm:>8.4f} {auc_s:>7}"
+        f"{mname:<26} {tier:<18} {wf1:>7.4f} {mf1:>9.4f} {bmf1:>7.4f} {nobm:>8.4f}"
+        f" {auc_s:>7}"
     )
 
 report_lines += [
@@ -754,12 +760,18 @@ report_lines += [
     "NoBM-F1 = F1 for 'No Biomarker' (negative class)",
     "AUC     = Area Under ROC Curve",
     "",
-    "BioGPT AUC < 0.5: Perplexity-based scoring is anti-correlated (inverted confidence).",
+    (
+        "BioGPT AUC < 0.5: Perplexity-based scoring is anti-correlated (inverted"
+        " confidence)."
+    ),
     "  Biomarker text is more complex/technical, so BioGPT assigns *higher* perplexity",
     "  (lower confidence) to positive examples - reversing the expected AUC direction.",
     "  This is a known limitation of generation-based zero-shot classifiers.",
     "",
-    "Classical Ensemble Train F1 = 1.0: Expected on training data for soft-vote ensemble.",
+    (
+        "Classical Ensemble Train F1 = 1.0: Expected on training data for soft-vote"
+        " ensemble."
+    ),
     "  Individual model probabilities are already calibrated to training labels.",
 ]
 

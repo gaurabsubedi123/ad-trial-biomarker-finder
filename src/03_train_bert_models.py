@@ -498,7 +498,8 @@ if len(available_members) >= 2:
         }
         ens_fold_metrics.append(fold_met)
         print(
-            f"  Fold {fold_i}: F1={fold_met['F1-Score']:.4f}  AUC={fold_met['ROC-AUC']:.4f}"
+            f"  Fold {fold_i}: F1={fold_met['F1-Score']:.4f} "
+            f" AUC={fold_met['ROC-AUC']:.4f}"
         )
 
     mean_ens = {
@@ -518,7 +519,8 @@ if len(available_members) >= 2:
     print(f"  Mean AUC    : {mean_ens['ROC-AUC']:.4f}")
 else:
     print(
-        f"  Not enough ensemble members available (need >=2, got {len(available_members)})"
+        "  Not enough ensemble members available (need >=2, got"
+        f" {len(available_members)})"
     )
 
 fold_idx_store = {
@@ -717,7 +719,8 @@ plt.tight_layout()
 plt.savefig(os.path.join(OUT_BERT, "fig_loss_curves.png"), dpi=150, bbox_inches="tight")
 plt.close()
 print(
-    f"Saved loss curves (all folds averaged) to {os.path.join(OUT_BERT, 'fig_loss_curves.png')}"
+    "Saved loss curves (all folds averaged) to"
+    f" {os.path.join(OUT_BERT, 'fig_loss_curves.png')}"
 )
 
 # analysis.txt
@@ -752,12 +755,14 @@ with open(analysis_path, "w") as f:
     f.write(f"  1. Early stopping (patience={PATIENCE}, monitored on val F1)\n")
     f.write("  2. Single linear classifier head\n")
     f.write(
-        "  3. AdamW weight decay (0.01) on weight matrices only (bias/LayerNorm excluded)\n"
+        "  3. AdamW weight decay (0.01) on weight matrices only (bias/LayerNorm"
+        " excluded)\n"
     )
     f.write(f"  4. Dropout ({DROPOUT}) on [CLS] representation\n")
     f.write("  5. Class-weighted cross-entropy loss\n")
     f.write(
-        f"  6. Layer-wise LR decay (factor={LR_LAYER_DECAY}) - protects lower BERT layers\n\n"
+        f"  6. Layer-wise LR decay (factor={LR_LAYER_DECAY}) - protects lower BERT"
+        " layers\n\n"
     )
 
     f.write("Evaluation strategy:\n")
@@ -801,7 +806,8 @@ with open(analysis_path, "w") as f:
         f.write(f"   {name:<22}: gap={gap:.4f}  avg_stop_ep={ep:.1f}  ({status})\n")
 
     f.write(
-        "\n4. Early stopping is working -- average stop epoch is well below MAX_EPOCHS.\n"
+        "\n4. Early stopping is working -- average stop epoch is well below"
+        " MAX_EPOCHS.\n"
     )
 
 print(f"Saved analysis to {analysis_path}")
@@ -988,7 +994,8 @@ _X_test_b = texts_test_global
 _y_test_b = labels_test_global
 _n_test_b = len(_y_test_b)
 print(
-    f"Test set: {_n_test_b} samples | {_y_test_b.sum()} positive / {(_y_test_b==0).sum()} negative"
+    f"Test set: {_n_test_b} samples | {_y_test_b.sum()} positive /"
+    f" {(_y_test_b==0).sum()} negative"
 )
 
 _bert_test_preds = {}

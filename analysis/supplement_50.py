@@ -1,10 +1,12 @@
-"""Supplementary tables for the December 2026 revision (50 systems: the 48 of supplement_48.py plus two Grok
+"""Supplementary tables for the December 2026 revision (50 systems: the 48 of supplement_48.py plus
+two Grok
 models from grok_runs.py), false negatives first.
 
     python supplement_50.py
 
 Rebuilds every system's held-out predictions with combined_significance.load_predictions()
-(the 45 published systems) plus the three reasoning models (error_overlap.add_reasoning), then writes
+(the 45 published systems) plus the three reasoning models (error_overlap.add_reasoning), then
+writes
 to $BMO_RERUN_DIR/outputs/supplement_50/:
     all_50_systems_test.csv  false negatives, false positives, flagged, weighted F1, and an exact McNemar
                              test of each system against BiomedBERT-large, Holm-corrected over 49 tests
@@ -97,7 +99,8 @@ h = [
 h = pd.DataFrame(h).sort_values(["leading_wrong", "all_wrong"], ascending=False)
 h.to_csv(OUT / "hard_records.csv", index=False)
 print(
-    f"\nleading systems {len(lead)}, their errors {int(d[d.errors <= 5].errors.sum())}, on {len(h)} records"
+    f"\nleading systems {len(lead)}, their errors {int(d[d.errors <= 5].errors.sum())},"
+    f" on {len(h)} records"
 )
 print(
     "significant vs BiomedBERT-large after Holm:",

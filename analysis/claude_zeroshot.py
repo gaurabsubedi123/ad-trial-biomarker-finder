@@ -132,8 +132,9 @@ def pilot(n=20):
     for model, g in p.groupby("model", sort=False):
         ok = g.pred >= 0
         print(
-            f"{model:18s} parsed {ok.sum()}/{len(g)}  correct {(g.pred == g.y).sum()}/{len(g)}  "
-            f"tokens in {g.in_tok.mean():.0f} out {g.out_tok.mean():.1f} per call"
+            f"{model:18s} parsed {ok.sum()}/{len(g)}  correct"
+            f" {(g.pred == g.y).sum()}/{len(g)}  tokens in {g.in_tok.mean():.0f} out"
+            f" {g.out_tok.mean():.1f} per call"
         )
         for _, x in g[~ok].iterrows():
             print(f"   unparsed row {x.row}: {x.reply[:80]!r} ({x.stop_reason})")

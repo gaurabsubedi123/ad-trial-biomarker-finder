@@ -86,7 +86,8 @@ assert (
 
 encoders = [c for c in preds.columns if c != "y_true"]
 print(
-    f"{PART} partition {len(te)} records | {len(encoders)} encoders: {', '.join(encoders)}"
+    f"{PART} partition {len(te)} records | {len(encoders)} encoders:"
+    f" {', '.join(encoders)}"
 )
 
 pos = te["has_biomarker"] == 1

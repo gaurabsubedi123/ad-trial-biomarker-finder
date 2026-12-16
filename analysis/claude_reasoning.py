@@ -91,9 +91,10 @@ def pilot(n=20):
     for model, g in p.groupby("model", sort=False):
         per = g.cost.mean()
         print(
-            f"{model:17s} effort={EFFORT} correct {(g.pred == g.y).sum()}/{len(g)} "
-            f"unparsed {(g.pred < 0).sum()}  out_tok mean {g.out_tok.mean():.0f} max {g.out_tok.max()}  "
-            f"${per:.4f}/call -> about ${per * 2241:.0f} for the full run"
+            f"{model:17s} effort={EFFORT} correct {(g.pred == g.y).sum()}/{len(g)}"
+            f" unparsed {(g.pred < 0).sum()}  out_tok mean {g.out_tok.mean():.0f} max"
+            f" {g.out_tok.max()}  ${per:.4f}/call -> about ${per * 2241:.0f} for the"
+            " full run"
         )
         for _, x in g[g.pred < 0].iterrows():
             print(f"   unparsed row {x.row}: {x.reply[:80]!r} ({x.stop_reason})")
@@ -201,9 +202,11 @@ def score():
                 "cost_usd": round(
                     sum(
                         cost(r, model)
-                        for r in raw[raw.model == model]
-                        .dropna(subset=["in_tok"])
-                        .to_dict("records")
+                        for r in (
+                            raw[raw.model == model]
+                            .dropna(subset=["in_tok"])
+                            .to_dict("records")
+                        )
                     ),
                     2,
                 ),

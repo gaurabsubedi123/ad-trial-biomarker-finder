@@ -560,7 +560,8 @@ print("Color coding: TP=green  TN=blue  FP=yellow  FN=red")
 
 print("\n" + "=" * 70)
 print(
-    f"{'Model':<25} {'Split':<6} {'TP':>5} {'TN':>5} {'FP':>5} {'FN':>5}  {'Accuracy':>8}"
+    f"{'Model':<25} {'Split':<6} {'TP':>5} {'TN':>5} {'FP':>5} {'FN':>5} "
+    f" {'Accuracy':>8}"
 )
 print("=" * 70)
 

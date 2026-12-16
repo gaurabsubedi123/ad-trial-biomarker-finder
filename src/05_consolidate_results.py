@@ -95,11 +95,13 @@ for name, df in [
             )
         elif name == "BioWordVec ML":
             print(
-                f"INFO: BioWordVec ML results not found -- run step 02b to include them."
+                f"INFO: BioWordVec ML results not found -- run step 02b to include"
+                f" them."
             )
         else:
             print(
-                f"WARNING: {name} results are empty -- run the corresponding step first."
+                f"WARNING: {name} results are empty -- run the corresponding step"
+                " first."
             )
     else:
         print(f"Loaded {name}: {len(df)} models")
@@ -181,7 +183,8 @@ try:
                 master.loc[_master_col, "NoBM F1 (OOF)"] = round(_no, 4)
                 master.loc[_master_col, "Macro F1 (OOF)"] = round(_mc, 4)
                 print(
-                    f"  {_master_col:<36} BM-F1={_bm:.4f}  NoBM-F1={_no:.4f}  Macro={_mc:.4f}"
+                    f"  {_master_col:<36} BM-F1={_bm:.4f}  NoBM-F1={_no:.4f} "
+                    f" Macro={_mc:.4f}"
                 )
     else:
         print("  INFO: Enhanced ML OOF predictions not found (run step 02a to include)")
@@ -376,10 +379,12 @@ col_header_map = {
 lines = [
     "\\begin{table}[htbp]",
     "\\centering",
-    "\\caption{Biomarker detection performance across all model tiers. "
-    "Bold values indicate best performance per metric. "
-    "Classical ML: 5-fold nested CV; BERT: 5-fold CV with early stopping; "
-    f"Zero-Shot LLMs: evaluated on training portion of the dataset.{std_note}{pc_note}}}",
+    (
+        "\\caption{Biomarker detection performance across all model tiers. Bold"
+        " values indicate best performance per metric. Classical ML: 5-fold nested CV;"
+        " BERT: 5-fold CV with early stopping; Zero-Shot LLMs: evaluated on training"
+        f" portion of the dataset.{std_note}{pc_note}}}"
+    ),
     "\\label{tab:results}",
     f"\\begin{{tabular}}{{l|{col_lines}}}",
     "\\hline",
@@ -409,8 +414,7 @@ for model_name, row in master.iterrows():
         if prev_tier is not None:
             lines.append("\\hline")
         lines.append(
-            f"\\multicolumn{{{len(latex_metrics)+1}}}{{l}}"
-            f"{{\\textit{{{tier}}}}} \\\\"
+            f"\\multicolumn{{{len(latex_metrics)+1}}}{{l}}{{\\textit{{{tier}}}}} \\\\"
         )
         lines.append("\\hline")
         prev_tier = tier
@@ -479,7 +483,9 @@ tier_labels = {
     "Classical ML": "TIER 1: CLASSICAL ML  (5-fold nested CV, weighted metrics)",
     "Enhanced ML": "TIER 1b: ENHANCED ML  (TF-IDF + FastText, MLP, 5-fold nested CV)",
     "BERT Models": "TIER 2: BERT MODELS  (5-fold CV, weighted metrics)",
-    "Zero-Shot LLMs": "TIER 3: ZERO-SHOT LLMs  (train-set OOF via index filter, no fine-tuning)",
+    "Zero-Shot LLMs": (
+        "TIER 3: ZERO-SHOT LLMs  (train-set OOF via index filter, no fine-tuning)"
+    ),
 }
 for tier_name, tier_label in tier_labels.items():
     subset = master[master["Tier"] == tier_name]
@@ -494,7 +500,10 @@ for tier_name, tier_label in tier_labels.items():
     sep = "  " + "-" * (len(header) - 2)
     eval_lines += ["", "-" * 60, tier_label, "-" * 60, "", header, sep]
     for model_name, row in subset.iterrows():
-        line = f"  {model_name:<22} {row['Precision']:>6.4f} {row['Recall']:>7.4f} {row['F1-Score']:>6.4f}"
+        line = (
+            f"  {model_name:<22} {row['Precision']:>6.4f} {row['Recall']:>7.4f}"
+            f" {row['F1-Score']:>6.4f}"
+        )
         if has_std:
             val = row.get("F1 Std", float("nan"))
             line += f" {val:>6.4f}" if pd.notna(val) else "     --"

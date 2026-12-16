@@ -205,7 +205,8 @@ def fig_ranking():
     ax.text(
         1.0045,
         cut + 0.35,
-        f"{n_overlap} systems\nabove this line\noverlap the\nleader's interval\n(shaded)",
+        f"{n_overlap} systems\nabove this line\noverlap the\nleader's"
+        " interval\n(shaded)",
         fontsize=7.4,
         color=MUTED,
         va="bottom",

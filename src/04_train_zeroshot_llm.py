@@ -61,7 +61,8 @@ print("-" * 60)
 DEVICE = 0 if torch.cuda.is_available() else -1
 DEVICE_T = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(
-    f"\nDevice: {'cuda -- ' + torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu'}"
+    "\nDevice:"
+    f" {'cuda -- ' + torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu'}"
 )
 
 df = pd.read_csv(os.path.join(OUT_DATASET, "labeled_dataset.csv"))
@@ -190,7 +191,8 @@ try:
             if f1_t > bart_best_f1:
                 bart_best_f1, bart_best_labels, bart_best_thresh = f1_t, labels, thresh
         print(
-            f"  {opt_name}: best threshold={bart_best_thresh:.2f}  F1={bart_best_f1:.4f}"
+            f"  {opt_name}: best threshold={bart_best_thresh:.2f} "
+            f" F1={bart_best_f1:.4f}"
         )
 
     print(
@@ -227,7 +229,8 @@ try:
     ci = all_ci["BART Zero-Shot"]
     print(f"\nBART Zero-Shot results:")
     print(
-        f"  F1={r['F1-Score']:.4f} (95% CI: {ci['F1_ci_low']:.4f}-{ci['F1_ci_high']:.4f})"
+        f"  F1={r['F1-Score']:.4f} (95% CI:"
+        f" {ci['F1_ci_low']:.4f}-{ci['F1_ci_high']:.4f})"
     )
     print(f"  AUC={r['ROC-AUC']:.4f} | Acc={r['Accuracy']:.4f}")
     del bart_pipe
@@ -253,28 +256,32 @@ print("-" * 60)
 
 FLAN_PROMPTS = {
     "Detailed": (
-        "Classify whether the following clinical trial text mentions any biomarkers "
-        "(such as CSF tau, amyloid PET, plasma p-tau, MRI, EEG, or similar biological markers).\n\n"
-        'Example 1: "CSF p-tau181 and amyloid PET eligibility criteria; plasma Abeta42/40 ratio measured at baseline" -> Yes\n'
-        'Example 2: "Patients must be 65 years or older with mild cognitive impairment. No prior neurological surgery." -> No\n'
-        'Example 3: "Plasma p-tau217 and tau PET imaging used as co-primary endpoints at week 78." -> Yes\n'
-        'Example 4: "Oral tablet administered twice daily for 52 weeks. Blood pressure monitored monthly." -> No\n\n'
-        'Now classify: "{text}"\nAnswer (Yes/No):'
+        "Classify whether the following clinical trial text mentions any biomarkers"
+        " (such as CSF tau, amyloid PET, plasma p-tau, MRI, EEG, or similar biological"
+        ' markers).\n\nExample 1: "CSF p-tau181 and amyloid PET eligibility criteria;'
+        ' plasma Abeta42/40 ratio measured at baseline" -> Yes\nExample 2: "Patients'
+        " must be 65 years or older with mild cognitive impairment. No prior"
+        ' neurological surgery." -> No\nExample 3: "Plasma p-tau217 and tau PET imaging'
+        ' used as co-primary endpoints at week 78." -> Yes\nExample 4: "Oral tablet'
+        ' administered twice daily for 52 weeks. Blood pressure monitored monthly." ->'
+        ' No\n\nNow classify: "{text}"\nAnswer (Yes/No):'
     ),
     "Concise": (
-        "Does this clinical trial text mention biomarkers (tau, amyloid, MRI, CSF, EEG, GFAP, NfL, etc.)?\n"
-        'Example: "amyloid PET scan and plasma GFAP collected at baseline" -> Yes\n'
-        'Example: "oral medication twice daily, MMSE score monitored" -> No\n'
-        'Text: "{text}"\nAnswer (Yes/No):'
+        "Does this clinical trial text mention biomarkers (tau, amyloid, MRI, CSF, EEG,"
+        ' GFAP, NfL, etc.)?\nExample: "amyloid PET scan and plasma GFAP collected at'
+        ' baseline" -> Yes\nExample: "oral medication twice daily, MMSE score'
+        ' monitored" -> No\nText: "{text}"\nAnswer (Yes/No):'
     ),
     "Clinical": (
-        "Task: Biomarker detection in Alzheimer's disease clinical trials.\n"
-        "Biomarkers include: amyloid-beta, tau, p-tau, MRI, FDG-PET, CSF, GFAP, NfL, EEG, APOE.\n\n"
-        'Example 1: "FDG-PET scan and MRI volumetry used to assess hippocampal atrophy. APOE e4 genotyping at screening." -> Yes\n'
-        'Example 2: "Computerized cognitive training program. Primary outcome is change in MMSE score." -> No\n'
-        'Example 3: "Plasma GFAP and NfL collected to assess neurodegeneration. Tau PET imaging at baseline and week 78." -> Yes\n'
-        'Example 4: "Psychoeducation program for caregivers. Outcomes include Zarit Burden Interview and PHQ-9." -> No\n\n'
-        'Text: "{text}"\nAnswer (Yes/No):'
+        "Task: Biomarker detection in Alzheimer's disease clinical trials.\nBiomarkers"
+        " include: amyloid-beta, tau, p-tau, MRI, FDG-PET, CSF, GFAP, NfL, EEG,"
+        ' APOE.\n\nExample 1: "FDG-PET scan and MRI volumetry used to assess'
+        ' hippocampal atrophy. APOE e4 genotyping at screening." -> Yes\nExample 2:'
+        ' "Computerized cognitive training program. Primary outcome is change in MMSE'
+        ' score." -> No\nExample 3: "Plasma GFAP and NfL collected to assess'
+        ' neurodegeneration. Tau PET imaging at baseline and week 78." -> Yes\nExample'
+        ' 4: "Psychoeducation program for caregivers. Outcomes include Zarit Burden'
+        ' Interview and PHQ-9." -> No\n\nText: "{text}"\nAnswer (Yes/No):'
     ),
 }
 
@@ -339,7 +346,8 @@ try:
     ci = all_ci["Flan-T5 Few-Shot"]
     print(f"\nFlan-T5 results:")
     print(
-        f"  F1={r['F1-Score']:.4f} (95% CI: {ci['F1_ci_low']:.4f}-{ci['F1_ci_high']:.4f})"
+        f"  F1={r['F1-Score']:.4f} (95% CI:"
+        f" {ci['F1_ci_low']:.4f}-{ci['F1_ci_high']:.4f})"
     )
     print(f"  AUC={r['ROC-AUC']:.4f} | Acc={r['Accuracy']:.4f}")
     del flan_mod, flan_tok
@@ -431,7 +439,8 @@ try:
     ci = all_ci["BioGPT Zero-Shot"]
     print(f"\nBioGPT results:")
     print(
-        f"  F1={r['F1-Score']:.4f} (95% CI: {ci['F1_ci_low']:.4f}-{ci['F1_ci_high']:.4f})"
+        f"  F1={r['F1-Score']:.4f} (95% CI:"
+        f" {ci['F1_ci_low']:.4f}-{ci['F1_ci_high']:.4f})"
     )
     print(f"  AUC={r['ROC-AUC']:.4f} | Acc={r['Accuracy']:.4f}")
     del bio_mod, bio_tok
@@ -639,7 +648,8 @@ with open(analysis_path, "w") as f:
     f.write("  BART:   NLI entailment score for positive label.\n")
     f.write("  Flan-T5: Seq2Seq generation with few-shot examples in prompt.\n")
     f.write(
-        "  BioGPT: Perplexity scoring -- positive hypothesis vs negative hypothesis.\n\n"
+        "  BioGPT: Perplexity scoring -- positive hypothesis vs negative"
+        " hypothesis.\n\n"
     )
     f.write("Tuning (prompt/label phrasing only):\n")
     f.write("  Phase 1: 3 variants on 20% holdout (seed=99)\n")
@@ -660,7 +670,8 @@ with open(analysis_path, "w") as f:
     f.write("RESULTS TABLE\n")
     f.write("-" * 60 + "\n")
     f.write(
-        f"{'Model':<22} {'Precision':>9} {'Recall':>7} {'F1':>7} {'Acc':>7} {'AUC':>7}\n"
+        f"{'Model':<22} {'Precision':>9} {'Recall':>7} {'F1':>7} {'Acc':>7}"
+        f" {'AUC':>7}\n"
     )
     f.write("-" * 60 + "\n")
     for model_name in results_df.index:
@@ -863,7 +874,8 @@ print("-" * 60)
 _y_test_zs = y_test_global
 _n_test_zs = len(_y_test_zs)
 print(
-    f"Test set: {_n_test_zs} samples | {_y_test_zs.sum()} positive / {(_y_test_zs==0).sum()} negative"
+    f"Test set: {_n_test_zs} samples | {_y_test_zs.sum()} positive /"
+    f" {(_y_test_zs==0).sum()} negative"
 )
 
 _n_zs2 = len(_zs_model_names)

@@ -52,7 +52,8 @@ except ImportError:
 _XGB_DEVICE = "cuda" if _USE_GPU else "cpu"
 _CB_TASK_TYPE = "GPU" if _USE_GPU else "CPU"
 print(
-    f"Classical ML device: {'GPU (' + __import__('torch').cuda.get_device_name(0) + ')' if _USE_GPU else 'CPU'}"
+    "Classical ML device:"
+    f" {'GPU (' + __import__('torch').cuda.get_device_name(0) + ')' if _USE_GPU else 'CPU'}"
 )
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -77,7 +78,8 @@ try:
     FT_MODEL = api.load("fasttext-wiki-news-subwords-300")
     FT_DIM = FT_MODEL.vector_size
     print(
-        f"FastText loaded - {FT_DIM}-dim vectors, vocab size {len(FT_MODEL.key_to_index):,}"
+        f"FastText loaded - {FT_DIM}-dim vectors, vocab size"
+        f" {len(FT_MODEL.key_to_index):,}"
     )
 except Exception as exc:
     print(f"WARNING: FastText unavailable ({exc}). Run: pip install gensim")
@@ -721,7 +723,8 @@ with open(analysis_path, "w") as _af:
     _af.write("Models: LR, SVM, Random Forest, XGBoost, Decision Tree,\n")
     _af.write("        MLP Small (arch tuned), MLP Deep (arch tuned), CatBoost\n")
     _af.write(
-        "Imbalance: class_weight='balanced' (LR, SVM, RF, DT); scale_pos_weight (XGBoost);\n"
+        "Imbalance: class_weight='balanced' (LR, SVM, RF, DT); scale_pos_weight"
+        " (XGBoost);\n"
     )
     _af.write(
         "           auto_class_weights='Balanced' (CatBoost); alpha+early_stop (MLP)\n"
@@ -971,7 +974,10 @@ _meta["enhanced_ml"] = {
     "cv_f1": results_df["F1-Score"].round(4).to_dict(),
     "cv_auc": results_df["ROC-AUC"].round(4).to_dict(),
     "features": "TF-IDF + FastText-300 (fasttext-wiki-news-subwords-300)",
-    "note": "MLP models use early stopping; no class_weight param (handled via alpha regularisation)",
+    "note": (
+        "MLP models use early stopping; no class_weight param (handled via alpha"
+        " regularisation)"
+    ),
 }
 
 with open(MODELS_META, "w") as _mf:

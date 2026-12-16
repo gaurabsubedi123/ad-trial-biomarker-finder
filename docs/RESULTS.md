@@ -1,7 +1,7 @@
 # Results reference
 
 What each committed table contains, and which file is authoritative for which number. All
-files here are aggregate metrics — no trial text, no per-record labels, no `NCTId`s.
+files here are aggregate metrics or per-row predictions identified only by position: no trial text and no `NCTId`s.
 
 ## Start here
 

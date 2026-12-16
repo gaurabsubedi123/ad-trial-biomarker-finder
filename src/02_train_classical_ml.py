@@ -56,7 +56,8 @@ except ImportError:
 _XGB_DEVICE = "cuda" if _USE_GPU else "cpu"
 _CB_TASK_TYPE = "GPU" if _USE_GPU else "CPU"
 print(
-    f"Classical ML device: {'GPU (' + __import__('torch').cuda.get_device_name(0) + ')' if _USE_GPU else 'CPU'}"
+    "Classical ML device:"
+    f" {'GPU (' + __import__('torch').cuda.get_device_name(0) + ')' if _USE_GPU else 'CPU'}"
 )
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -81,7 +82,8 @@ X = df["clean_freeform"].fillna("").values
 y = df["has_biomarker"].values
 groups = df["NCTId"].values
 print(
-    f"\nLoaded {len(X)} samples | {y.mean()*100:.1f}% positive | {(y==0).sum()} negative"
+    f"\nLoaded {len(X)} samples | {y.mean()*100:.1f}% positive | {(y==0).sum()}"
+    " negative"
 )
 
 # 80/20 split from step 01. CV and tuning use only the 80%; the 20% is scored
@@ -709,7 +711,7 @@ plt.savefig(fig_path, dpi=150, bbox_inches="tight")
 plt.close()
 print(f"Saved figure to {fig_path}")
 
-# ---- Write analysis text file ------------------------------------------------
+# Analysis text file
 best_model = results_df["F1-Score"].idxmax()
 best_f1 = results_df["F1-Score"].max()
 best_auc_m = results_df["ROC-AUC"].idxmax()
@@ -730,10 +732,12 @@ with open(analysis_path, "w") as f:
     f.write("Feature extraction: TF-IDF with sublinear_tf=True, min_df=2\n")
     f.write("  (tuned: max_features in [3000, 5000], ngram_range in [(1,1), (1,2)])\n")
     f.write(
-        "Imbalance handling: class_weight='balanced' (LR, SVM, RF, DT); scale_pos_weight (XGBoost); auto_class_weights='Balanced' (CatBoost)\n"
+        "Imbalance handling: class_weight='balanced' (LR, SVM, RF, DT);"
+        " scale_pos_weight (XGBoost); auto_class_weights='Balanced' (CatBoost)\n"
     )
     f.write(
-        "  SMOTE not used -- TF-IDF vectors are high-dimensional/sparse; interpolation is unreliable.\n"
+        "  SMOTE not used -- TF-IDF vectors are high-dimensional/sparse; interpolation"
+        " is unreliable.\n"
     )
     f.write("Evaluation: 5-fold stratified outer CV + 3-fold inner GridSearchCV\n")
     f.write("  Outer folds provide honest performance estimates.\n")
@@ -771,7 +775,8 @@ with open(analysis_path, "w") as f:
         f.write(f"   {name:<22}: gap={gap:.4f}  ({status})\n")
 
     f.write(
-        "\n4. Class imbalance handled via class_weight='balanced' and scale_pos_weight,\n"
+        "\n4. Class imbalance handled via class_weight='balanced' and"
+        " scale_pos_weight,\n"
     )
     f.write(
         "   not SMOTE -- TF-IDF sparse vectors make SMOTE interpolation unreliable.\n"
@@ -789,13 +794,16 @@ with open(analysis_path, "w") as f:
     f.write("OUTPUT FILES\n")
     f.write("-" * 60 + "\n")
     f.write(
-        f"  {os.path.join(OUT_CLASSICAL, 'results.csv'):<55} -- metrics (used by step 5)\n"
+        f"  {os.path.join(OUT_CLASSICAL, 'results.csv'):<55} -- metrics (used by step"
+        " 5)\n"
     )
     f.write(
-        f"  {os.path.join(OUT_CLASSICAL, 'best_params.csv'):<55} -- hyperparams (human reference)\n"
+        f"  {os.path.join(OUT_CLASSICAL, 'best_params.csv'):<55} -- hyperparams (human"
+        " reference)\n"
     )
     f.write(
-        f"  {os.path.join(OUT_CLASSICAL, 'fig_results.png'):<55} -- ROC, F1 bars, overfit check\n"
+        f"  {os.path.join(OUT_CLASSICAL, 'fig_results.png'):<55} -- ROC, F1 bars,"
+        " overfit check\n"
     )
 
 print(f"Saved analysis to {analysis_path}")
@@ -1253,7 +1261,8 @@ _X_test = X_test_global
 _y_test = y_test_global
 _n_test = len(_y_test)
 print(
-    f"Test set: {_n_test} samples | {_y_test.sum()} positive / {(_y_test==0).sum()} negative"
+    f"Test set: {_n_test} samples | {_y_test.sum()} positive / {(_y_test==0).sum()}"
+    " negative"
 )
 
 _test_results = {}
@@ -1305,7 +1314,8 @@ if len(_avail_ens) >= 2:
     )
     _f1_e = f1_score(_y_test, _pred_ens, average="weighted", zero_division=0)
     print(
-        f"  {'Classical Ensemble':<22}: test F1={_f1_e:.4f}  AUC={_roc_test['Classical Ensemble'][2]:.4f}"
+        f"  {'Classical Ensemble':<22}: test F1={_f1_e:.4f} "
+        f" AUC={_roc_test['Classical Ensemble'][2]:.4f}"
     )
 
 # confusion matrices on top, ROC curves below

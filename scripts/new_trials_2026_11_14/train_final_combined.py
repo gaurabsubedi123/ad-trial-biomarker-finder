@@ -1,10 +1,12 @@
-"""Train the released BiomedBERT-large on outcomes + eligibility and test it on the paper's 341 held-out outcomes.
+"""Train the released BiomedBERT-large on outcomes + eligibility and test it on the paper's 341
+held-out outcomes.
 
 Training data: the 1,559 training outcomes plus the 5,987 eligibility lines of the 268 newer
 trials (drug-level lines set aside); same recipe and seed as eligibility_cv.py.
 
 Usage: train_final_combined.py RUN_DIR NEW_TRIALS_DIR OUTDIR
-Writes OUTDIR/model/ (state dict, config, tokenizer, training_config.json) and OUTDIR/heldout_predictions.csv.
+Writes OUTDIR/model/ (state dict, config, tokenizer, training_config.json) and
+OUTDIR/heldout_predictions.csv.
 """
 
 import json, pathlib, sys
@@ -77,8 +79,10 @@ AutoConfig.from_pretrained(r["ckpt"]).save_pretrained(d)
             "weight_decay": r["wd"],
             "max_len": 128,
             "seed": SEED,
-            "training_data": "1,559 outcomes (paper train split) + "
-            "5,987 eligibility lines from 268 newer trials (drug-level lines set aside)",
+            "training_data": (
+                "1,559 outcomes (paper train split) + 5,987 eligibility lines from 268"
+                " newer trials (drug-level lines set aside)"
+            ),
             "heldout_341": {"missed": fn, "false_positives": fp},
         },
         indent=2,

@@ -1,6 +1,8 @@
-"""Figure 3 (December 2026 revision): BiomedBERT-large's confusion matrix in each of the four experiments.
+"""Figure 3 (December 2026 revision): BiomedBERT-large's confusion matrix in each of the four
+experiments.
     BMO_RERUN_DIR=/path/to/rerun_results BMO_NEW_TRIALS_DIR=/path/to/new_trials_test python3 analysis/confusion_matrices.py
-writes figures/confusion_matrices.pdf (+ .png, + .csv) into BMO_FIG_OUT (default: the repository's figures/).
+writes figures/confusion_matrices.pdf (+ .png, + .csv) into BMO_FIG_OUT (default: the repository's
+figures/).
 
 Counts are read from the result files, not typed in:
   Exp 1  RUN/outputs/supplement_50/all_50_systems_test.csv   (analysis/supplement_50.py; 341 held-out outcomes)
@@ -169,8 +171,9 @@ for ax, (title, P, N, fn, fp) in zip(axes.flat, exps):
 fig.text(
     0.5,
     0.01,
-    "Actual = expert label (number of lines); predicted = BiomedBERT-large. Percentages are of the row.\n"
-    "Predicted biomarkers go to the expert. Dashed outline: false negatives, biomarkers the expert never sees.",
+    "Actual = expert label (number of lines); predicted = BiomedBERT-large. Percentages"
+    " are of the row.\nPredicted biomarkers go to the expert. Dashed outline: false"
+    " negatives, biomarkers the expert never sees.",
     ha="center",
     fontsize=7,
     color=MUTED,

@@ -185,7 +185,8 @@ def run(parts, out_dir, client, workers=8, budget=BUDGET):
     ]
     todo = [j for j in jobs(parts) if j[0] not in done]
     print(
-        f"{len(done)} already answered (${spent[0]:.2f} spent), {len(todo)} to send, budget ${budget:.2f}",
+        f"{len(done)} already answered (${spent[0]:.2f} spent), {len(todo)} to send,"
+        f" budget ${budget:.2f}",
         flush=True,
     )
     lock, n, stopped, reserved = Lock(), [0], [False], [0.0]
@@ -223,7 +224,8 @@ def run(parts, out_dir, client, workers=8, budget=BUDGET):
     print(f"total spent ${spent[0]:.2f}")
     if stopped[0]:
         print(
-            f"STOPPED before the ${budget:.2f} budget; unsent requests remain. Raise BMO_BUDGET_USD to continue."
+            f"STOPPED before the ${budget:.2f} budget; unsent requests remain. Raise"
+            " BMO_BUDGET_USD to continue."
         )
     return spent[0]
 
@@ -338,7 +340,9 @@ def dryrun():
     j = jobs(parts)
     assert len(j) == 5 * (2754 + 6022) and len({x[0] for x in j}) == len(j)
     print(
-        f"jobs: {len(j)} requests ({', '.join(f'{p} {len(load(p))} lines' for p in parts)}) x {len(MODELS)} models"
+        f"jobs: {len(j)} requests"
+        f" ({', '.join(f'{p} {len(load(p))} lines' for p in parts)}) x {len(MODELS)}"
+        " models"
     )
     est = {m: 0.0 for m in MODELS}
     for cid, m, t in j:
@@ -367,7 +371,8 @@ def dryrun():
     resent = fake.calls - before
     assert resent == errored, (resent, errored)
     print(
-        f"resume check passed: re-run sent exactly the {resent} errored requests and nothing else"
+        f"resume check passed: re-run sent exactly the {resent} errored requests and"
+        " nothing else"
     )
     bud = out / "budget_test"
     s = run(["outcomes"], bud, FakeClient(1), budget=1.0)
@@ -418,8 +423,9 @@ def pilot():
         proj = g.cost.mean() * full[part]
         tot += proj
         print(
-            f"{part:11s} {model:17s} correct {(g.pred == g.y).sum()}/{len(g)}  unreadable {(g.pred < 0).sum()}  "
-            f"out_tok mean {g.out_tok.mean():.0f} max {g.out_tok.max()}  ${g.cost.mean():.5f}/line -> ${proj:.2f}"
+            f"{part:11s} {model:17s} correct {(g.pred == g.y).sum()}/{len(g)} "
+            f" unreadable {(g.pred < 0).sum()}  out_tok mean {g.out_tok.mean():.0f} max"
+            f" {g.out_tok.max()}  ${g.cost.mean():.5f}/line -> ${proj:.2f}"
         )
         for _, x in g[g.pred < 0].iterrows():
             print(f"     unreadable: {x.reply[:80]!r} ({x.stop_reason})")

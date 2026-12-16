@@ -1,7 +1,8 @@
 """Newer-trial comparison under the 2025 biomarker definition, with the two Grok models added.
 
 The newer annotations treat drug-level and anti-drug antibody measures as non-biomarkers, the
-training data did not, so those lines (drug_level.py) are set aside. Holm on outcomes is over 18 comparisons.
+training data did not, so those lines (drug_level.py) are set aside. Holm on outcomes is over 18
+comparisons.
 Usage: compare_2025_definition_50.py NEW_TRIALS_DIR CLAUDE_REPLIES_JSONL GROK_REPLIES_JSONL
 Writes NEW_TRIALS_DIR/{outcomes,eligibility}_2025def_comparison.csv
 """
@@ -90,8 +91,9 @@ def main(new_dir, *replies_files):
         d = full[~dr]  # keep original index: Claude ids use it
         y = d.label.values
         print(
-            f"\n{part}: {len(full)} lines, {int(dr.sum())} drug-level set aside ({int(full.label[dr].sum())} of them labeled biomarker); "
-            f"analysed {len(d)} lines, {int(y.sum())} biomarker, {int((y == 0).sum())} not"
+            f"\n{part}: {len(full)} lines, {int(dr.sum())} drug-level set aside"
+            f" ({int(full.label[dr].sum())} of them labeled biomarker); analysed"
+            f" {len(d)} lines, {int(y.sum())} biomarker, {int((y == 0).sum())} not"
         )
         P, extra = predictions(d, part, recs)
         ref = P["BiomedBERT-large"]
@@ -140,7 +142,8 @@ def main(new_dir, *replies_files):
             )
             tb = d[d.label == 1].assign(f=ref[y == 1]).groupby("nct").f.max()
             print(
-                f"trials with a biomarker outcome: {len(tb)}; BiomedBERT-large flagged >=1 in {int(tb.sum())}; missed entirely: {list(tb[~tb].index)}"
+                f"trials with a biomarker outcome: {len(tb)}; BiomedBERT-large flagged"
+                f" >=1 in {int(tb.sum())}; missed entirely: {list(tb[~tb].index)}"
             )
 
 

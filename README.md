@@ -1,93 +1,67 @@
-# Biomarker or Not
+# Finding biomarker outcomes in Alzheimer's disease trial registrations with AI
 
-Code accompanying **"Biomarker or Not: Automated Detection of Biomarker Outcome Measures in
-Alzheimer's Disease Clinical Trial Text."**
+Code accompanying the paper of the same title (Subedi et al., submitted to *Alzheimer's & Dementia:
+Translational Research & Clinical Interventions*).
 
-The task is deliberately narrow: given one registered outcome measure from an Alzheimer's
-disease trial on ClinicalTrials.gov, decide whether it concerns a biomarker. The purpose is
-triage — removing the ~70% of outcomes that are cognitive, functional or administrative from
-an expert annotator's queue, so expert time goes only where judgment is needed.
+Each year the UNLV Clinical Trial Observatory (CTO) reviews every Alzheimer's disease (AD) trial registered on
+ClinicalTrials.gov to report how biomarkers are used. Outcome measures are stored as free text, so an expert reads
+every one to find the biomarker outcomes, although about seven in ten are not biomarkers. This repository asks whether
+machine learning and artificial intelligence (ML/AI) can take on that first pass: a model flags the lines that may
+describe a biomarker, and the expert reads only those.
 
-This repository benchmarks **40 systems** on that task: seven classical classifiers under
-three text representations, nine fine-tuned encoders, five models prompted without
-task-specific training, ensembles, and two reference baselines.
+Because the expert never reads what the model sets aside, a missed biomarker is lost from the report while a false
+positive costs only a few seconds. Systems are therefore ranked by **missed biomarkers first, then false positives**,
+not by weighted F1.
 
-> **Two runs are included.** `results/poster_run_2026-08/` holds the analysis behind the
-> AAIC 2026 poster (33 systems). `results/rerun_2026-08-28/` holds the full re-run reported
-> in the journal manuscript (40 systems). They are **not interchangeable** — see
-> [`results/README.md`](results/README.md).
+## What the paper compares
 
----
+**50 ML/AI systems** in three groups: 21 classical classifiers (seven learners on TF-IDF, FastText or BioWordVec),
+nine fine-tuned language models (general-English and biomedical, including BiomedBERT-large), and prompted models
+asked directly without training (six open models, five Claude models and two Grok models, including reasoning
+models), plus a 46-term keyword baseline.
 
-## Headline result
+## Main results
 
-**No individual system is demonstrably best.** Among the twelve strongest, none of the 28
-pairwise comparisons reaches significance after correction for multiple testing; every
-bootstrap confidence interval overlaps that of the leader; and refitting the encoders under
-five random seeds moves error counts by a standard deviation of **1.55**, exceeding the
-differences between adjacently ranked systems.
+| Experiment | Data | BiomedBERT-large |
+|---|---|---|
+| 1. Held-out test | 341 outcomes from 47 unseen trials (109 biomarker) | 0 missed, 2 false positives; 111 lines flagged (32.6%) |
+| 2. Newer trials | 2,361 outcomes from 268 trials annotated later (780 biomarker) | 43 missed (5.5%), 95 false positives; 832 lines flagged (35.2%) |
+| 3. Eligibility criteria | 5,987 lines from the same trials (373 biomarker) | 60 missed (16.1%) when trained on outcomes only |
+| 4. Retraining with eligibility criteria | five-fold cross-validation by trial | 33 missed (8.8%), false positives 257 to 33 |
 
-| System | Test weighted F1 | 95% CI | Errors / 341 | Latency (CPU) | Size |
-|---|---|---|---|---|---|
-| BioLinkBERT | 0.9971 | [0.9912, 1.0000] | 1 | 140.9 ms | 434 MB |
-| BiomedBERT-large | 0.9941 | [0.9854, 1.0000] | 2 | 494.9 ms | 1.3 GB |
-| BioWordVec + SVM | 0.9883 | [0.9764, 0.9971] | 4 | — | 28.4 GB dep. |
-| **TF-IDF + logistic regression** | **0.9824** | [0.9675, 0.9941] | **6** | **0.32 ms** | **0.09 MB** |
-| Qwen2.5-7B-Instruct (tuned threshold) | 0.9763 | — | 8 | — | 15 GB |
-| Keyword baseline (no training) | 0.9158 | [0.8860, 0.9423] | 29 | — | — |
+- On the newer trials, six of the seven commercial models missed 88 to 118 biomarker outcomes; one (Grok 4.20,
+  answering in one step) came within chance of BiomedBERT-large but flagged more non-biomarker lines.
+- Biomedical vocabulary mattered more than model size or recency.
+- Most remaining misses are digital cognitive tests (for example Cogstate, CANTAB, NIH Toolbox), which an expert
+  should still read.
 
-The last two rows of that table are the point: a linear model over word counts is
-statistically indistinguishable from a fine-tuned biomedical transformer **4,748× its size**.
+## Released model
 
-### What does separate systems
+The model retrained on outcome measures and eligibility criteria (0 of 109 held-out biomarker outcomes missed, 1 false
+positive) is on Hugging Face: **[subedg1/bmo-biomarker-detector](https://huggingface.co/subedg1/bmo-biomarker-detector)**,
+with a short script for classifying new text. It runs on an ordinary computer without a graphics card.
 
-**Text representation, not architecture or scale.** Biomedical embeddings improved six of
-seven classical classifiers (random forest 15 errors → 5; decision tree 41 → 14), while
-general-domain embeddings of *larger* dimension delivered almost nothing. The same holds
-inside the transformer tier: ModernBERT (2024) does not outperform BERT-base (2018), and
-neither matches SciBERT, which differs chiefly in vocabulary. Tripling parameters within an
-identical pretraining corpus changed nothing.
+## Where each part of the paper lives
 
-**Biomedical vocabulary changes what is learnable, not only what is scored.** Under TF-IDF
-features, neither neural network reaches a train–validation gap below 0.04 in *any* of 72
-configurations in *any* fold. With BioWordVec embeddings, both reach it in all five.
+| Part of the paper | Code | Committed results |
+|---|---|---|
+| Data preparation and trial-grouped split | `src/01_prepare_dataset.py` | `results/rerun_2026-08-28/class_balance.csv` |
+| Experiment 1, the 40 trained and open prompted systems | `notebooks/` (see below) | `results/rerun_2026-08-28/` |
+| Experiment 1, Qwen3.8-27B and one-step Claude models | `analysis/qwen38_*.py`, `analysis/claude_zeroshot.py` | `results/qwen38_claude_2026-09-25/` |
+| Experiment 1, reasoning models | `analysis/claude_reasoning.py`, `analysis/qwen38_thinking.py` | `results/reasoning_2026-11-13/` |
+| Experiment 1, Grok models and all 50 systems | `analysis/grok_runs.py`, `analysis/supplement_50.py` | `results/grok_2026-12-03/` |
+| Experiments 2 to 4 and the released model | `scripts/new_trials_2026_11_14/` (step-by-step [README](scripts/new_trials_2026_11_14/README.md)) | `results/grok_2026-12-03/newer_trials_outcomes_comparison_50.csv` |
+| Figures | `analysis/make_figures.py`, `analysis/confusion_matrices.py` | `figures/` |
 
-### Where the systems fail
+The annotated data are not public (see [Data availability](#data-availability)), so the scripts need them to run; every
+aggregate result table is committed so the reported numbers can be checked without them.
 
-Recall exceeds 0.94 on conventional modalities but is **0.32 on digital assessments**, which
-form 4.4% of the biomarker class yet **43.6% of false negatives** — a figure that replicates
-an earlier independent analysis of this corpus to within a percentage point. Every false
-positive is a clinical outcome carrying biological vocabulary. Both error types turn on
-*context of use* rather than measurement type, which the binary label cannot express.
+### Earlier runs kept for the record
 
-### Exported models
-
-Two inference bundles are produced by `notebooks/10_deployment_export.ipynb`.
-They are provided so the trained systems can be used and inspected, not as a
-recommendation: this study measured accuracy and cost, it did not evaluate any
-system in production, and which trade-off is appropriate depends on how a
-service is run and on the relative cost of the two error types in that setting.
-
-| Bundle | Model | Errors / 341 | Missed | Latency | Size |
-|---|---|---|---|---|---|
-| `bmo-transformer` | BiomedBERT-large | 2 | **0** | 6.9 ms (GPU) / 495 ms (CPU) | 1.3 GB |
-| `bmo-fast` | TF-IDF + logistic regression | 6 | 4 | 0.32 ms (CPU) | 0.09 MB |
-
-The two are selected on different criteria, which is itself worth noting: the
-weighted-F1 leader (BioLinkBERT, 1 error) misses one biomarker, whereas
-BiomedBERT-large recovers all 109 at the cost of two false alarms. Ranking by
-aggregate accuracy and ranking by recall do not agree here, and the systems are
-not statistically distinguishable on the former.
-
-Each bundle carries a model card recording its test metrics, false-negative
-count, the reason it was selected, and a caveat that evaluation was
-in-distribution. `predict.py` exposes a `BiomarkerClassifier.predict()` entry
-point and `serve.py` a minimal Flask endpoint.
-
-**Weights are not in this repository.** The transformer checkpoint exceeds
-GitHub's file-size limit, and the nine research checkpoints (5.0 GB) are
-reproducible from the notebooks. The BioWordVec systems are excluded from the
-bundles entirely: they require a 28.4 GB embedding binary resident in memory.
+`results/poster_run_2026-08/` holds the analysis behind the AAIC 2026 poster (33 systems), and
+`results/rerun_2026-08-28/` the 40-system re-run on which the paper builds. The notebook pipeline below reproduces that
+re-run. Its weighted-F1 summaries are kept for reference; the paper ranks systems by missed biomarkers. See
+[`results/README.md`](results/README.md).
 
 ---
 
@@ -121,9 +95,9 @@ reported figures without it, every aggregate result table is committed under `re
 
 ## Model availability
 
-Trained models are **not** distributed. The nine research checkpoints total 5.0 GB and the
-exported transformer bundle a further 1.3 GB, both beyond what belongs in a git repository.
-They regenerate by running the notebooks; see the runtimes below.
+The released model is on Hugging Face at
+[subedg1/bmo-biomarker-detector](https://huggingface.co/subedg1/bmo-biomarker-detector). The other research
+checkpoints (about 5 GB) are not distributed; they regenerate by running the notebooks and scripts.
 
 ---
 
@@ -399,9 +373,10 @@ notebooks/  the pipeline the manuscript reports
             executed/  the same notebooks with figures and diagnostics inline
 figures/    manuscript figures as published
 results/    aggregate metric tables, poster run and re-run kept separate
-            (no trial text, no labels, no NCTIds)
+            (aggregate metrics and per-row predictions; no trial text, no NCTIds)
 src/        archived poster-run pipeline, steps 01-08 - superseded
 analysis/   standalone significance and inference-timing scripts
+scripts/    newer-trials experiments, eligibility retraining and the released model
 demo/       Gradio app for interactive inspection
 docs/       RESULTS.md - what each number is and which file is authoritative
 ```

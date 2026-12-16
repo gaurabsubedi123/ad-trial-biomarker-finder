@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "Biomarker or Not: automated detection of biomarker outcome measures in Alzheimer's disease clinical trial text"
+title: "Finding biomarker outcomes in Alzheimer's disease trial registrations with AI"
 authors:
   - family-names: Subedi
     given-names: Gaurab
@@ -21,6 +21,6 @@ authors:
 license: MIT
 repository-code: "https://github.com/gaurabsubedi123/BMO_Code"
 abstract: >-
-  Code accompanying a benchmark of 40 systems for classifying whether a
-  registered clinical trial outcome measure concerns an Alzheimer's disease
-  biomarker.
+  Code accompanying a comparison of 50 machine-learning and AI systems for
+  finding biomarker outcome measures and eligibility criteria in Alzheimer's
+  disease trial registrations, and the training code for the released model.

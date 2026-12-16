@@ -26,8 +26,8 @@ sys.path.insert(0, str(RUN_DIR))
 import bmo_common as C  # noqa: E402
 
 CKPT = "Qwen/Qwen3.8-27B"
-REVISION = (
-    "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"  # the snapshot the non-thinking run used
+REVISION = (  # the snapshot the non-thinking run used
+    "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
 )
 NAME = "Qwen3.8-27B (thinking)"
 MAX_NEW = 8192  # reasoning + answer

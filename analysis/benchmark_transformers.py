@@ -259,7 +259,10 @@ for name, sub in BERTS.items():
             lat,
             thr,
             len(texts),
-            note=f"{n_par/1e6:.0f}M params; latency CPU 1-thread; throughput {dev} batch32",
+            note=(
+                f"{n_par/1e6:.0f}M params; latency CPU 1-thread; throughput {dev}"
+                " batch32"
+            ),
         )
         del mdl, tok
         gc.collect()

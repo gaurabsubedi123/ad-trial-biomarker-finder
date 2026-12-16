@@ -1,4 +1,5 @@
-"""Effect of the deployed tool's digital/EEG review rule (classify_excel.WEAK) on the newer-trial misses.
+"""Effect of the deployed tool's digital/EEG review rule (classify_excel.WEAK) on the newer-trial
+misses.
 Usage: python digital_rule.py NEW_TRIALS_DIR"""
 
 import re, pandas as pd, numpy as np
@@ -31,7 +32,8 @@ def rep(tag, y, f):
     fp = int(((y == 0) & f).sum())
     lo, hi = ci(fn, P)
     print(
-        f"  {tag:34s} missed {fn:3d}/{P} ({fn/P:.1%}; {lo:.1%}-{hi:.1%})  FP {fp:4d}/{N} ({fp/N:.1%})  flagged {f.sum():5d} ({f.mean():.1%})"
+        f"  {tag:34s} missed {fn:3d}/{P} ({fn/P:.1%}; {lo:.1%}-{hi:.1%})  FP"
+        f" {fp:4d}/{N} ({fp/N:.1%})  flagged {f.sum():5d} ({f.mean():.1%})"
     )
 
 

@@ -1,11 +1,15 @@
-"""Merge the Claude replies on the newer trials' outcome lines (analysis/claude_new_trials.py) with the
+"""Merge the Claude replies on the newer trials' outcome lines (analysis/claude_new_trials.py) with
+the
 local models' scores and compare all systems against BiomedBERT-large.
 
     python add_claude.py NEW_TRIALS_DIR CLAUDE_REPLIES_JSONL
 
-Reads NEW_TRIALS_DIR/outcomes_all_scored.csv; writes NEW_TRIALS_DIR/outcomes_all_with_claude_comparison.csv.
-A Claude reply that is not a clean yes or no (unreadable, refusal) is scored as wrong, as in the paper.
-Misses are compared with an exact McNemar test on the biomarker lines, Holm-corrected across all comparisons.
+Reads NEW_TRIALS_DIR/outcomes_all_scored.csv; writes
+NEW_TRIALS_DIR/outcomes_all_with_claude_comparison.csv.
+A Claude reply that is not a clean yes or no (unreadable, refusal) is scored as wrong, as in the
+paper.
+Misses are compared with an exact McNemar test on the biomarker lines, Holm-corrected across all
+comparisons.
 """
 
 import json, math, sys, pathlib

@@ -1,6 +1,7 @@
 """Gradio demo: single-model prediction, batch Excel scoring, model comparison and CV scores.
 
-Needs models/metadata.json from the full pipeline (run_pipeline.sh). Zero-shot models load on first use.
+Needs models/metadata.json from the full pipeline (run_pipeline.sh). Zero-shot models load on first
+use.
 Usage: conda run -n biomarker-ad python demo/app.py [--share] [--port 7860]
 """
 
@@ -301,11 +302,16 @@ def predict_flant5(text):
     tok, mod = get_flant5()
     prompt = (
         "Classify whether the following clinical trial text mentions any biomarkers "
-        "(such as CSF tau, amyloid PET, plasma p-tau, MRI, EEG, or similar biological markers).\n\n"
-        'Example 1: "CSF p-tau181 and amyloid PET eligibility criteria; plasma Abeta42/40 ratio measured at baseline" -> Yes\n'
-        'Example 2: "Patients must be 65 years or older with mild cognitive impairment. No prior neurological surgery." -> No\n'
-        'Example 3: "Plasma GFAP and NfL collected to assess neurodegeneration. Tau PET imaging at baseline and week 78." -> Yes\n'
-        'Example 4: "Oral tablet administered twice daily for 52 weeks. Blood pressure monitored monthly." -> No\n\n'
+        "(such as CSF tau, amyloid PET, plasma p-tau, MRI, EEG, or similar biological"
+        " markers).\n\n"
+        'Example 1: "CSF p-tau181 and amyloid PET eligibility criteria; plasma'
+        ' Abeta42/40 ratio measured at baseline" -> Yes\n'
+        'Example 2: "Patients must be 65 years or older with mild cognitive impairment.'
+        ' No prior neurological surgery." -> No\n'
+        'Example 3: "Plasma GFAP and NfL collected to assess neurodegeneration. Tau PET'
+        ' imaging at baseline and week 78." -> Yes\n'
+        'Example 4: "Oral tablet administered twice daily for 52 weeks. Blood pressure'
+        ' monitored monthly." -> No\n\n'
         f'Now classify: "{text[:512]}"\nAnswer (Yes/No):'
     )
     inputs = tok(prompt, return_tensors="pt", truncation=True, max_length=512).to(
@@ -473,11 +479,26 @@ def get_tier_label(model_name):
 
 
 EXAMPLE_TEXTS = [
-    "CSF p-tau181 and amyloid PET eligibility criteria; plasma Abeta42/40 ratio measured at baseline, week 26 and week 52.",
-    "Patients must be 65 years or older with a diagnosis of mild cognitive impairment. No prior neurological surgery.",
-    "FDG-PET scan and MRI volumetry used to assess hippocampal atrophy. APOE e4 genotyping performed at screening.",
-    "Oral tablet administered twice daily for 52 weeks. Blood pressure and heart rate monitored monthly.",
-    "Plasma GFAP and NfL biomarkers collected to assess neurodegeneration. Tau PET imaging at baseline and week 78.",
+    (
+        "CSF p-tau181 and amyloid PET eligibility criteria; plasma Abeta42/40 ratio"
+        " measured at baseline, week 26 and week 52."
+    ),
+    (
+        "Patients must be 65 years or older with a diagnosis of mild cognitive"
+        " impairment. No prior neurological surgery."
+    ),
+    (
+        "FDG-PET scan and MRI volumetry used to assess hippocampal atrophy. APOE e4"
+        " genotyping performed at screening."
+    ),
+    (
+        "Oral tablet administered twice daily for 52 weeks. Blood pressure and heart"
+        " rate monitored monthly."
+    ),
+    (
+        "Plasma GFAP and NfL biomarkers collected to assess neurodegeneration. Tau PET"
+        " imaging at baseline and week 78."
+    ),
 ]
 
 
@@ -485,8 +506,10 @@ def single_predict(text, model_name):
     """Return result HTML, confidence bar HTML, info text and confidence string."""
     if not text.strip():
         return (
-            "<div style='padding:20px;text-align:center;background:#f0f0f0;color:#555;border-radius:8px'>"
-            "Enter text above and click Predict.</div>",
+            (
+                "<div style='padding:20px;text-align:center;background:#f0f0f0;color:#555;border-radius:8px'>Enter"
+                " text above and click Predict.</div>"
+            ),
             "",
             "",
             "",
@@ -495,8 +518,10 @@ def single_predict(text, model_name):
     pred, conf = run_prediction(model_name, text)
     if pred is None:
         return (
-            "<div style='padding:20px;text-align:center;background:#fff3cd;color:#856404;border-radius:8px'>"
-            "Model not available. Run run_pipeline.sh first.</div>",
+            (
+                "<div style='padding:20px;text-align:center;background:#fff3cd;color:#856404;border-radius:8px'>Model"
+                " not available. Run run_pipeline.sh first.</div>"
+            ),
             "",
             "",
             "",
@@ -515,20 +540,19 @@ def single_predict(text, model_name):
         bar_color = "#dc3545"
 
     result_html = (
-        f"<div style='padding:20px;text-align:center;font-size:1.4em;"
+        "<div style='padding:20px;text-align:center;font-size:1.4em;"
         f"font-weight:bold;border-radius:8px;{box_style}'>"
         f"{label}<br>"
         f"<span style='font-size:0.65em;font-weight:normal;color:#555'>{tier}</span>"
-        f"</div>"
+        "</div>"
     )
 
     conf_html = (
-        f"<div style='margin:8px 0'>"
-        f"<div style='background:#e9ecef;border-radius:8px;height:24px;overflow:hidden'>"
-        f"<div style='background:{bar_color};width:{conf_pct:.1f}%;height:100%'></div></div>"
-        f"<div style='text-align:center;font-weight:bold;margin-top:4px'>"
-        f"Confidence: {conf_pct:.1f}%</div>"
-        f"</div>"
+        "<div style='margin:8px 0'><div"
+        " style='background:#e9ecef;border-radius:8px;height:24px;overflow:hidden'><div"
+        f" style='background:{bar_color};width:{conf_pct:.1f}%;height:100%'></div></div><div"
+        " style='text-align:center;font-weight:bold;margin-top:4px'>Confidence:"
+        f" {conf_pct:.1f}%</div></div>"
     )
 
     info = f"Model: **{model_name}** | {tier} | CV F1 = {cv_f1:.4f}"
@@ -558,7 +582,7 @@ def batch_predict_excel(file_obj, column_name, model_name, progress=gr.Progress(
     if col not in df.columns:
         available = ", ".join(str(c) for c in df.columns)
         return None, _alert(
-            f'Column "{col}" not found in the file. ' f"Available columns: {available}",
+            f'Column "{col}" not found in the file. Available columns: {available}',
             "warn",
         )
 
@@ -640,17 +664,17 @@ def batch_predict_excel(file_obj, column_name, model_name, progress=gr.Progress(
 
     stats_html = (
         "<div style='display:flex;gap:10px;margin-bottom:14px'>"
-        f"<div style='flex:1;background:#f8f9fa;border-radius:6px;padding:10px 14px'>"
-        f"<div style='font-size:11px;color:#666'>Total rows</div>"
+        "<div style='flex:1;background:#f8f9fa;border-radius:6px;padding:10px 14px'>"
+        "<div style='font-size:11px;color:#666'>Total rows</div>"
         f"<div style='font-size:22px;font-weight:600'>{n}</div></div>"
-        f"<div style='flex:1;background:#d4edda;border-radius:6px;padding:10px 14px'>"
-        f"<div style='font-size:11px;color:#155724'>Has biomarker</div>"
+        "<div style='flex:1;background:#d4edda;border-radius:6px;padding:10px 14px'>"
+        "<div style='font-size:11px;color:#155724'>Has biomarker</div>"
         f"<div style='font-size:22px;font-weight:600;color:#155724'>{n_yes}</div></div>"
-        f"<div style='flex:1;background:#f8d7da;border-radius:6px;padding:10px 14px'>"
-        f"<div style='font-size:11px;color:#721c24'>No biomarker</div>"
+        "<div style='flex:1;background:#f8d7da;border-radius:6px;padding:10px 14px'>"
+        "<div style='font-size:11px;color:#721c24'>No biomarker</div>"
         f"<div style='font-size:22px;font-weight:600;color:#721c24'>{n_no}</div></div>"
-        f"<div style='flex:1;background:#fff3cd;border-radius:6px;padding:10px 14px'>"
-        f"<div style='font-size:11px;color:#856404'>Errors</div>"
+        "<div style='flex:1;background:#fff3cd;border-radius:6px;padding:10px 14px'>"
+        "<div style='font-size:11px;color:#856404'>Errors</div>"
         f"<div style='font-size:22px;font-weight:600;color:#856404'>{n_err}</div></div>"
         "</div>"
     )
@@ -660,36 +684,43 @@ def batch_predict_excel(file_obj, column_name, model_name, progress=gr.Progress(
 
     def _style_cell(val):
         if str(val).startswith("Yes"):
-            return "background:#d4edda;color:#155724;font-weight:bold;padding:4px 8px;border-radius:4px"
+            return (
+                "background:#d4edda;color:#155724;font-weight:bold;padding:4px"
+                " 8px;border-radius:4px"
+            )
         if str(val).startswith("No"):
-            return "background:#f8d7da;color:#721c24;font-weight:bold;padding:4px 8px;border-radius:4px"
-        return "background:#fff3cd;color:#856404;font-weight:bold;padding:4px 8px;border-radius:4px"
+            return (
+                "background:#f8d7da;color:#721c24;font-weight:bold;padding:4px"
+                " 8px;border-radius:4px"
+            )
+        return (
+            "background:#fff3cd;color:#856404;font-weight:bold;padding:4px"
+            " 8px;border-radius:4px"
+        )
 
     rows_html = ""
     for idx, row in preview_df.iterrows():
         cell_text = str(row[col])[:120] + ("…" if len(str(row[col])) > 120 else "")
         result_val = str(row["Has Biomarker"])
         rows_html += (
-            f"<tr>"
-            f"<td style='padding:6px 10px;font-size:12px;color:#555;max-width:320px;"
-            f"overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>{cell_text}</td>"
-            f"<td style='padding:6px 10px'>"
-            f"<span style='{_style_cell(result_val)}'>{result_val}</span></td>"
-            f"</tr>"
+            "<tr><td style='padding:6px"
+            f" 10px;font-size:12px;color:#555;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>{cell_text}</td><td"
+            " style='padding:6px 10px'><span"
+            f" style='{_style_cell(result_val)}'>{result_val}</span></td></tr>"
         )
 
     table_html = (
         "<div style='overflow-x:auto;border:1px solid #dee2e6;border-radius:6px'>"
         "<table style='width:100%;border-collapse:collapse;font-size:13px'>"
         "<thead><tr>"
-        f"<th style='text-align:left;padding:8px 10px;border-bottom:1px solid #dee2e6;"
+        "<th style='text-align:left;padding:8px 10px;border-bottom:1px solid #dee2e6;"
         f"font-size:11px;color:#666'>{col}</th>"
         "<th style='text-align:left;padding:8px 10px;border-bottom:1px solid #dee2e6;"
         "font-size:11px;color:#27500A;background:#EAF3DE'>Has Biomarker</th>"
         "</tr></thead>"
         f"<tbody>{rows_html}</tbody>"
         "</table></div>"
-        f"<p style='font-size:11px;color:#888;margin-top:6px'>"
+        "<p style='font-size:11px;color:#888;margin-top:6px'>"
         f"Showing first 20 of {n} rows. Download the file for full results.</p>"
     )
 
@@ -705,7 +736,10 @@ def _alert(msg, level="warn"):
         "error": "background:#f8d7da;color:#721c24;border:1px solid #f5c6cb",
     }
     s = styles.get(level, styles["warn"])
-    return f"<div style='padding:10px 14px;border-radius:6px;font-size:13px;{s}'>{msg}</div>"
+    return (
+        "<div style='padding:10px"
+        f" 14px;border-radius:6px;font-size:13px;{s}'>{msg}</div>"
+    )
 
 
 def compare_all(text):
@@ -800,11 +834,11 @@ Predicts whether a clinical trial text mentions biomarkers
         # Tab 2: Batch Excel Processing
         with gr.Tab("Batch Excel Processing"):
             gr.Markdown(
-                "Upload an Excel file, specify the column containing your clinical trial text, "
-                "select a model, and click **Run Batch**. "
-                "A **Has Biomarker** column will be inserted immediately to the right of your "
-                "target column - green for Yes, red for No, amber for empty cells. "
-                "Download the annotated file when processing is complete."
+                "Upload an Excel file, specify the column containing your clinical"
+                " trial text, select a model, and click **Run Batch**. A **Has"
+                " Biomarker** column will be inserted immediately to the right of your"
+                " target column - green for Yes, red for No, amber for empty cells."
+                " Download the annotated file when processing is complete."
             )
 
             with gr.Row():
@@ -835,8 +869,9 @@ Predicts whether a clinical trial text mentions biomarkers
             )
 
             gr.Markdown(
-                "**Note:** Zero-shot LLMs (BART, Flan-T5, BioGPT) load on first use "
-                "(30–60 s). For large files, BERT models are faster than zero-shot LLMs."
+                "**Note:** Zero-shot LLMs (BART, Flan-T5, BioGPT) load on first use"
+                " (30–60 s). For large files, BERT models are faster than zero-shot"
+                " LLMs."
             )
 
             def _run_batch_and_show(file_obj, col, model, progress=gr.Progress()):
@@ -856,7 +891,8 @@ Predicts whether a clinical trial text mentions biomarkers
         # Tab 3: Compare all models
         with gr.Tab("Compare All Models"):
             gr.Markdown(
-                "Runs all loaded models on the same text and shows results side by side."
+                "Runs all loaded models on the same text and shows results side by"
+                " side."
             )
             with gr.Row():
                 text_input_2 = gr.Textbox(
@@ -907,7 +943,10 @@ Predicts whether a clinical trial text mentions biomarkers
             cl_ens_f1 = classical_meta.get("ensemble_cv_f1", 0.0)
             cl_ens_auc = classical_meta.get("ensemble_cv_auc", 0.0)
             if cl_ens_f1 > 0:
-                classical_rows += f"\n| Classical Ensemble (CV-F1-weighted soft vote) | {cl_ens_f1:.4f} |"
+                classical_rows += (
+                    "\n| Classical Ensemble (CV-F1-weighted soft vote) |"
+                    f" {cl_ens_f1:.4f} |"
+                )
             bert_rows = "\n".join(
                 f"| {m} | {bert_f1.get(m, 0):.4f} | {bert_auc.get(m, 0):.4f} |"
                 for m in bert_meta.get("models", [])
@@ -915,7 +954,10 @@ Predicts whether a clinical trial text mentions biomarkers
             ens_f1 = bert_meta.get("ensemble_cv_f1", 0.0)
             ens_auc = bert_meta.get("ensemble_cv_auc", 0.0)
             if ens_f1 > 0:
-                bert_rows += f"\n| BERT Ensemble (BioBERT+PubMedBERT+BioLinkBERT) | {ens_f1:.4f} | {ens_auc:.4f} |"
+                bert_rows += (
+                    f"\n| BERT Ensemble (BioBERT+PubMedBERT+BioLinkBERT) | {ens_f1:.4f}"
+                    f" | {ens_auc:.4f} |"
+                )
             zs_rows = (
                 "\n".join(
                     f'| {m} | {v.get("f1", 0):.4f} |' for m, v in zs_scores.items()

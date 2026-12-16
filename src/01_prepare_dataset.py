@@ -179,7 +179,8 @@ SAVE_COLS = [
 out_path = os.path.join(OUT_DATASET, "labeled_dataset.csv")
 df_raw[SAVE_COLS].to_csv(out_path, index=False)
 print(
-    f"\nSaved dataset to {out_path}  ({len(df_raw)} rows, {df_raw['NCTId'].nunique()} trials)"
+    f"\nSaved dataset to {out_path}  ({len(df_raw)} rows, {df_raw['NCTId'].nunique()}"
+    " trials)"
 )
 
 # 80/20 split grouped by trial, so no trial is in both partitions. Every later

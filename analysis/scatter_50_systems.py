@@ -1,4 +1,5 @@
-"""Supplementary Figure S2: missed biomarkers vs false positives on the 341 test records, 50 systems.
+"""Supplementary Figure S2: missed biomarkers vs false positives on the 341 test records, 50
+systems.
 
 Reads $BMO_RERUN_DIR; writes misses_false_alarms.pdf/.png and misses_false_alarms_50.csv
 to $BMO_FIG_OUT (default figures/).

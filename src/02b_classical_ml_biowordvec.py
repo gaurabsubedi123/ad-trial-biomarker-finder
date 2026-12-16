@@ -53,7 +53,8 @@ except ImportError:
 _XGB_DEVICE = "cuda" if _USE_GPU else "cpu"
 _CB_TASK_TYPE = "GPU" if _USE_GPU else "CPU"
 print(
-    f"Classical ML device: {'GPU (' + __import__('torch').cuda.get_device_name(0) + ')' if _USE_GPU else 'CPU'}"
+    "Classical ML device:"
+    f" {'GPU (' + __import__('torch').cuda.get_device_name(0) + ')' if _USE_GPU else 'CPU'}"
 )
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -702,7 +703,8 @@ with open(analysis_path, "w") as _af:
     _af.write("Models: LR, SVM, Random Forest, XGBoost, Decision Tree,\n")
     _af.write("        MLP Small (arch tuned), MLP Deep (arch tuned), CatBoost\n")
     _af.write(
-        "Imbalance: class_weight='balanced' (LR, SVM, RF, DT); scale_pos_weight (XGBoost);\n"
+        "Imbalance: class_weight='balanced' (LR, SVM, RF, DT); scale_pos_weight"
+        " (XGBoost);\n"
     )
     _af.write(
         "           auto_class_weights='Balanced' (CatBoost); alpha+early_stop (MLP)\n"
@@ -954,7 +956,10 @@ _meta["biowordvec_ml"] = {
     "cv_f1": results_df["F1-Score"].round(4).to_dict(),
     "cv_auc": results_df["ROC-AUC"].round(4).to_dict(),
     "features": "TF-IDF + BioWordVec-200 (PubMed + MIMIC-III)",
-    "note": "MLP models use early stopping; BioWordVec handles OOV via character subword n-grams",
+    "note": (
+        "MLP models use early stopping; BioWordVec handles OOV via character subword"
+        " n-grams"
+    ),
 }
 
 with open(MODELS_META, "w") as _mf:

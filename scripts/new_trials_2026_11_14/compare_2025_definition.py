@@ -90,8 +90,9 @@ def main(new_dir, replies):
         d = full[~dr]  # keep original index: Claude ids use it
         y = d.label.values
         print(
-            f"\n{part}: {len(full)} lines, {int(dr.sum())} drug-level set aside ({int(full.label[dr].sum())} of them labeled biomarker); "
-            f"analysed {len(d)} lines, {int(y.sum())} biomarker, {int((y == 0).sum())} not"
+            f"\n{part}: {len(full)} lines, {int(dr.sum())} drug-level set aside"
+            f" ({int(full.label[dr].sum())} of them labeled biomarker); analysed"
+            f" {len(d)} lines, {int(y.sum())} biomarker, {int((y == 0).sum())} not"
         )
         P, extra = predictions(d, part, recs)
         ref = P["BiomedBERT-large"]
@@ -140,7 +141,8 @@ def main(new_dir, replies):
             )
             tb = d[d.label == 1].assign(f=ref[y == 1]).groupby("nct").f.max()
             print(
-                f"trials with a biomarker outcome: {len(tb)}; BiomedBERT-large flagged >=1 in {int(tb.sum())}; missed entirely: {list(tb[~tb].index)}"
+                f"trials with a biomarker outcome: {len(tb)}; BiomedBERT-large flagged"
+                f" >=1 in {int(tb.sum())}; missed entirely: {list(tb[~tb].index)}"
             )
 
 

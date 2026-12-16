@@ -1,4 +1,4 @@
-# Finding biomarker outcomes in Alzheimer's disease trial registrations with AI
+# Finding biomarkers in Alzheimer's disease trial registrations with AI
 
 Code accompanying the paper of the same title (Subedi et al., submitted to *Alzheimer's & Dementia:
 Translational Research & Clinical Interventions*).

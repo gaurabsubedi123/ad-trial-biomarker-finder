@@ -19,7 +19,7 @@ authors:
   - family-names: Fonseca
     given-names: Jorge
 license: MIT
-repository-code: "https://github.com/gaurabsubedi123/BMO_Code"
+repository-code: "https://github.com/gaurabsubedi123/ad-trial-biomarker-finder"
 abstract: >-
   Code accompanying a comparison of 50 machine-learning and AI systems for
   finding biomarker outcome measures and eligibility criteria in Alzheimer's

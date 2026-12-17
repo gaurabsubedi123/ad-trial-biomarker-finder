@@ -1,4 +1,4 @@
-# Finding biomarkers in Alzheimer's disease trial registrations with AI
+# Biomarker or not? Automated biomarker detection in Alzheimer's clinical trial text
 
 Code accompanying the paper of the same title (Subedi et al., submitted to *Alzheimer's & Dementia:
 Translational Research & Clinical Interventions*).
@@ -6,18 +6,18 @@ Translational Research & Clinical Interventions*).
 Each year the UNLV Clinical Trial Observatory (CTO) reviews every Alzheimer's disease (AD) trial registered on
 ClinicalTrials.gov to report how biomarkers are used. Outcome measures are stored as free text, so an expert reads
 every one to find the biomarker outcomes, although about seven in ten are not biomarkers. This repository asks whether
-machine learning and artificial intelligence (ML/AI) can take on that first pass: a model flags the lines that may
+machine learning can screen these outcomes before the expert reads them: a model flags the lines that may
 describe a biomarker, and the expert reads only those.
 
-Because the expert never reads what the model sets aside, a missed biomarker is lost from the report while a false
-positive costs only a few seconds. Systems are therefore ranked by **missed biomarkers first, then false positives**,
+Because the expert never reads what the model sets aside, a false negative is lost from the report while a false
+positive costs only a few seconds. Systems are therefore ranked by **false negatives first, then false positives**,
 not by weighted F1.
 
 ## What the paper compares
 
-**50 ML/AI systems** in three groups: 21 classical classifiers (seven learners on TF-IDF, FastText or BioWordVec),
+**50 systems** in three groups: 21 classical classifiers (seven learners on TF-IDF, FastText or BioWordVec),
 nine fine-tuned language models (general-English and biomedical, including BiomedBERT-large), and prompted models
-asked directly without training (six open models, five Claude models and two Grok models, including reasoning
+used zero-shot (six open models, five Claude models and two Grok models, including reasoning
 models), plus a 46-term keyword baseline.
 
 ## Main results
@@ -31,8 +31,8 @@ models), plus a 46-term keyword baseline.
 
 - On the newer trials, six of the seven commercial models missed 88 to 118 biomarker outcomes; one (Grok 4.20,
   answering in one step) came within chance of BiomedBERT-large but flagged more non-biomarker lines.
-- Biomedical vocabulary mattered more than model size or recency.
-- Most remaining misses are digital cognitive tests (for example Cogstate, CANTAB, NIH Toolbox), which an expert
+- In this comparison, biomedical vocabulary seemed to matter more than model size or recency.
+- Most remaining false negatives are digital cognitive tests (for example Cogstate, CANTAB, NIH Toolbox), which an expert
   should still read.
 
 ## Released model
@@ -60,7 +60,7 @@ aggregate result table is committed so the reported numbers can be checked witho
 
 `results/poster_run_2026-08/` holds the analysis behind the AAIC 2026 poster (33 systems), and
 `results/rerun_2026-08-28/` the 40-system re-run on which the paper builds. The notebook pipeline below reproduces that
-re-run. Its weighted-F1 summaries are kept for reference; the paper ranks systems by missed biomarkers. See
+re-run. Its weighted-F1 summaries are kept for reference; the paper ranks systems by false negatives. See
 [`results/README.md`](results/README.md).
 
 ---

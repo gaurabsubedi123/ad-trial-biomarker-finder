@@ -92,3 +92,8 @@ Transformer metrics reproduce to approximately ±0.005 weighted F1, not
 bit-for-bit. The seed-stability files quantify what this means in practice: a
 standard deviation of 1.55 errors out of 341, which exceeds the differences
 between adjacently ranked systems.
+
+## `new_trials_fn_by_type_2026-12-20/`
+
+`fn_by_biomarker_type.csv`: BiomedBERT-large's false negatives on the 780 biomarker outcome lines of the newer trials,
+by biomarker type (Supplementary Table S5, part b), from `scripts/new_trials_2026_11_14/fn_by_type.py`.

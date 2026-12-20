@@ -39,3 +39,7 @@ The annotation export itself is not public and is not in this repository.
     records, and the newer-trial outcome lines; `grok_runs.py score` writes the summary and the held-out predictions.
     `compare_2025_definition_50.py NEW_TRIALS_DIR claude_replies.jsonl grok_replies.jsonl` repeats step 9 with the
     Grok models (18 comparisons), and `../../analysis/supplement_50.py` the held-out analysis over all 50 systems.
+13. `fn_by_type.py NEW_TRIALS_DIR/outcomes_all_scored.csv OUTDIR` breaks BiomedBERT-large's false negatives on the
+    newer outcome lines down by biomarker type (fluid, PET, MRI, other imaging, neurophysiology, digital), taken from
+    the BMO annotation codes, with exact 95% intervals (Supplementary Table S5, part b). It stops unless it reproduces
+    the 780 biomarker outcomes and 43 false negatives. The table is in `../../results/new_trials_fn_by_type_2026-12-20/`.

@@ -3,13 +3,13 @@
 Code accompanying the paper of the same title (Subedi et al., submitted to *Alzheimer's & Dementia:
 Translational Research & Clinical Interventions*).
 
-Each year the UNLV Clinical Trial Observatory (CTO) reviews every Alzheimer's disease (AD) trial registered on
-ClinicalTrials.gov to report how biomarkers are used. Outcome measures are stored as free text, so an expert reads
-every one to find the biomarker outcomes, although about seven in ten are not biomarkers. This repository asks whether
-machine learning can screen these outcomes before the expert reads them: a model flags the lines that may
+The UNLV Biomarker Observatory (BMO) tracks the biomarkers registered in active Alzheimer's disease (AD)
+intervention trials on ClinicalTrials.gov. Eligibility criteria and outcome measures are stored as free text, so
+experts read every entry to find the biomarkers, although most entries are not biomarkers. This repository asks whether
+machine learning can screen these entries before the expert reads them: a model flags the lines that may
 describe a biomarker, and the expert reads only those.
 
-Because the expert never reads what the model sets aside, a false negative is lost from the report while a false
+Because the expert never reads what the model sets aside, a false negative is lost from the database while a false
 positive costs only a few seconds. Systems are therefore ranked by **false negatives first, then false positives**,
 not by weighted F1.
 
@@ -80,8 +80,8 @@ re-run. Its weighted-F1 summaries are kept for reference; the paper ranks system
 ## Data availability
 
 **The annotated corpus is not distributed with this repository.** The 1,900 expert-annotated
-outcome measures from 234 trials were produced by the UNLV Clinical Trial Observatory /
-Chambers-Grundy Center annotation effort and are not ours to release. Contact the
+outcome measures from 234 trials were produced by the experts of the UNLV Biomarker Observatory (BMO),
+Chambers-Grundy Center for Transformative Neuroscience, and are not ours to release. Contact the
 corresponding author regarding access.
 
 The underlying trial text is public: all outcome measures come from ClinicalTrials.gov and can

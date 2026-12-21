@@ -1,6 +1,6 @@
-# Test on newer CTO annotations (14 November 2026)
+# Test on newer BMO expert annotations (14 November 2026)
 
-Scores the released BiomedBERT-large on trials the CTO annotated after the paper's data were taken.
+Scores the released BiomedBERT-large on trials the BMO experts annotated after the paper's data were taken.
 The annotation export itself is not public and is not in this repository.
 
 1. `prepare.py export.xlsx labeled_dataset.csv outdir` keeps trials not in the paper's 234, matches each outcome

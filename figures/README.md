@@ -1,5 +1,15 @@
 # Figures as published (TRCI manuscript, 25 September 2026)
 
+## Added 20 December 2026
+
+| File | In the paper |
+|---|---|
+| `data_flow.pdf` | Supplementary Figure S2: the data used in each of the four experiments and for the released model |
+
+`data_flow.tex` is its TikZ source (compile with `pdflatex data_flow.tex`); it uses only
+the counts reported in the paper. The table below describes the figures of the
+25 September 2026 version.
+
 | File | In the paper |
 |---|---|
 | `ranking.pdf` | Figure 1: the 37 of 45 systems reaching 0.95 weighted F1, with bootstrap intervals; 27 overlap the leader's interval |

@@ -1,0 +1,46 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[none]{hyphenat}\usepackage{tikz}\usetikzlibrary{arrows.meta,calc}
+\definecolor{reg}{HTML}{DCE6F2}\definecolor{ai}{HTML}{F9E2C8}\definecolor{exp}{HTML}{D9EAD3}\definecolor{set}{HTML}{EEEEEE}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  box/.style={draw=black!55, rounded corners=3pt, align=center, text width=31mm, minimum height=12mm, inner sep=2.5pt,
+              line width=0.6pt, execute at begin node={\hyphenpenalty=10000 \setlength{\baselineskip}{10pt}}},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, black!65},
+  marr/.style={arr, dashed},
+  lab/.style={font=\sffamily\scriptsize, black!75, align=left}]
+% columns 0, 40, 80, 120 mm
+\node[box, fill=reg, text width=40mm] (wb) at (20mm,0) {\textbf{BMO 2025 annotation workbook}\\March 2026 version,\\2,626 outcome records};
+\node[box, fill=reg, text width=44mm] (nw) at (100mm,0) {\textbf{Newer BMO annotations}\\exported 14 November 2026,\\268 trials not among the 234};
+\node[box, fill=reg, text width=40mm] (all) at (20mm,-24mm) {\textbf{All annotated data}\\1,900 outcome measures,\\234 trials, 564 biomarker};
+\node[box, fill=reg] (no) at (80mm,-24mm) {\textbf{Outcome lines}\\2,361 (780 biomarker)};
+\node[box, fill=reg] (el) at (120mm,-24mm) {\textbf{Eligibility lines}\\5,987 (373 biomarker)};
+\node[box, fill=reg] (tr) at (0,-48mm) {\textbf{Training data}\\1,559 outcomes,\\187 trials};
+\node[box, fill=reg] (ho) at (40mm,-48mm) {\textbf{Held-out test}\\341 outcomes,\\47 trials};
+\node[box, fill=exp, text width=34mm] (e1) at (20mm,-76mm) {\textbf{Experiment 1}\\50 systems, scored on the held-out test};
+\node[box, fill=exp, text width=34mm] (e2) at (80mm,-76mm) {\textbf{Experiment 2}\\outcome-trained models, scored on newer outcome lines};
+\node[box, fill=exp, text width=34mm] (e3) at (120mm,-76mm) {\textbf{Experiment 3}\\the same models, scored on eligibility lines};
+\node[box, fill=exp, text width=34mm] (e4) at (120mm,-100mm) {\textbf{Experiment 4}\\retrained with eligibility lines, five-fold by trial; also scored on both outcome sets};
+\node[box, fill=ai, text width=34mm] (rel) at (120mm,-122mm) {\textbf{Released model}\\BiomedBERT-large, trained on 1,559 outcomes and 5,987 eligibility lines};
+% data preparation
+\draw[arr] (wb) -- node[lab, right]{726 records not yet\\annotated, set aside} (all);
+\draw[arr] (all) -- node[lab, left, pos=0.4]{split by trial} (tr);
+\draw[arr] (all) -- (ho);
+\draw[arr] (nw) -- node[lab, left, pos=0.5, xshift=-1mm]{393 drug-level\\lines set aside} (no);
+\draw[arr] (nw) -- node[lab, right, pos=0.5, xshift=1mm]{35 drug-level\\lines set aside} (el);
+% experiments
+\draw[arr] ($(tr.south)+(6mm,0)$) -- ++(0,-7mm) -| ($(e1.north)+(-6mm,0)$);
+\draw[arr] (ho.south) -- ++(0,-7mm) -| ($(e1.north)+(6mm,0)$);
+\draw[arr] (no) -- (e2);
+\draw[arr] (el) -- (e3);
+\draw[marr] (e1) -- (e2);
+\draw[marr] (e2) -- (e3);
+\draw[arr] ($(el.east)+(0,-2mm)$) -- ++(7mm,0) |- (e4.east);
+\draw[arr] ($(tr.south)+(-9mm,0)$) |- (e4.west);
+\draw[arr] (e4) -- (rel);
+% legend
+\node[lab, anchor=west] at (-16mm,-118mm)
+  {\tikz{\draw[arr](0,0)--(7mm,0);}\ \ data used for training or scoring\\[3pt]
+   \tikz{\draw[marr](0,0)--(7mm,0);}\ \ the same trained models, scored again};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,19 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[none]{hyphenat}\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\definecolor{reg}{HTML}{DCE6F2}\definecolor{ai}{HTML}{F9E2C8}\definecolor{exp}{HTML}{D9EAD3}\definecolor{out}{HTML}{EDE3F2}\definecolor{set}{HTML}{EEEEEE}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize, node distance=9mm and 6mm,
+  box/.style={draw=black!55, rounded corners=3pt, align=center, minimum height=21mm, text width=25.5mm, inner sep=2.5pt,
+              line width=0.6pt, execute at begin node=\hyphenpenalty=10000\setlength{\baselineskip}{10pt}},
+  arr/.style={-{Stealth[length=2.4mm]}, line width=0.8pt, black!65}]
+\node[box, fill=reg] (reg) {\textbf{1. Registry}\\[3pt] New AD trials on\\ClinicalTrials.gov};
+\node[box, fill=reg, right=of reg] (split) {\textbf{2. Split}\\[3pt] One line per\\outcome measure or\\eligibility criterion};
+\node[box, fill=ai, right=of split] (ai) {\textbf{3. AI triage}\\[3pt] BiomedBERT-large\\asks: is this line\\about a biomarker?};
+\node[box, fill=exp, right=of ai] (exp) {\textbf{4. Flagged}\\[3pt] About 1 in 3\\outcome lines; an\\expert reads and\\annotates each};
+\node[box, fill=out, right=of exp] (rep) {\textbf{5. CTO database}\\[3pt] Pipeline and\\Biomarker\\Observatory reports};
+\node[box, fill=set, below=of ai, minimum height=14mm, text width=44mm] (set) {\textbf{Not flagged}\\[3pt] About 2 in 3 outcome lines;\\set aside};
+\draw[arr] (reg) -- (split); \draw[arr] (split) -- (ai); \draw[arr] (ai) -- (exp); \draw[arr] (exp) -- (rep);
+\draw[arr] (ai) -- (set);
+\end{tikzpicture}
+\end{document}

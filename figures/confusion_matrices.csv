@@ -1,0 +1,5 @@
+experiment,found,missed,false_positive,set_aside
+Experiment 1: held-out outcomes,109,0,2,230
+Experiment 2: newer-trial outcomes,737,43,95,1486
+"Experiment 3: eligibility criteria, trained on outcomes only",313,60,257,5357
+"Experiment 4: eligibility criteria, retrained with them",340,33,33,5581

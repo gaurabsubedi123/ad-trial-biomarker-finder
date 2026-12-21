@@ -1,26 +1,34 @@
-# Figures as published (TRCI manuscript, 25 September 2026)
+# Figures
 
-## Added 20 December 2026
+Figures of the manuscript *Biomarker or not? Automated biomarker detection in Alzheimer's
+clinical trial text* (December 2026 version), each as PDF with a 300 dpi PNG.
 
-| File | In the paper |
-|---|---|
-| `data_flow.pdf` | Supplementary Figure S2: the data used in each of the four experiments and for the released model |
+| File | In the paper | Made by |
+|---|---|---|
+| `process.pdf` | Figure 1: how the triage step fits into the BMO workflow | `process.tex` (TikZ) |
+| `workbook.pdf` | Figure 2: a few rows of the BMO annotation workbook, as the experts see it | picture of the workbook |
+| `confusion_matrices.pdf` | Figure 3: BiomedBERT-large's confusion matrix in each of the four experiments; the counts are in `confusion_matrices.csv` | `analysis/confusion_matrices.py` |
+| `corpus_overview.pdf` | Supplementary Figure S1: the 1,900 annotated outcome measures | `analysis/make_figures.py` |
+| `data_flow.pdf` | Supplementary Figure S2: the data used in each experiment and for the released model | `data_flow.tex` (TikZ) |
 
-`data_flow.tex` is its TikZ source (compile with `pdflatex data_flow.tex`); it uses only
-the counts reported in the paper. The table below describes the figures of the
-25 September 2026 version.
+The two TikZ figures compile on their own with `pdflatex process.tex` and
+`pdflatex data_flow.tex`; they contain only counts reported in the paper.
 
-| File | In the paper |
-|---|---|
-| `ranking.pdf` | Figure 1: the 37 of 45 systems reaching 0.95 weighted F1, with bootstrap intervals; 27 overlap the leader's interval |
-| `modality_recall.pdf` | Figure 2: out-of-fold recall by biomarker modality |
-| `significance.pdf` | Supplementary Figure S1: pairwise McNemar matrix for all 45 systems, Holm-corrected over 990 pairs; the fourteen strongest are boxed |
-| `confusion.pdf` | Supplementary Figure S2: confusion matrices for the leading system in each group, including Qwen2.5-7B and Qwen3.8-27B |
-| `corpus_overview.pdf` | Supplementary Figure S3: the annotated corpus |
-| `claude_confusion.pdf` | Supplementary Figure S4: confusion matrices for the three Claude models on the training and test sets, with unreadable replies in their own column |
+To regenerate the plotted figures:
 
-Each figure also has a 300 dpi PNG. Regenerate them with
-`BMO_RERUN_DIR=/path/to/rerun_results python3 analysis/make_figures.py`. This needs
-the unreleased annotated corpus for Figures S2, S3 and S4 (S4 also needs the raw Claude replies, which quote the corpus); the others need only
-released result tables and predictions. `superseded_2026-08-28/` holds the
-earlier poster-era figures, kept for reference.
+```bash
+BMO_RERUN_DIR=/path/to/rerun_results BMO_NEW_TRIALS_DIR=/path/to/new_trials_test \
+    python3 analysis/confusion_matrices.py
+BMO_RERUN_DIR=/path/to/rerun_results python3 analysis/make_figures.py
+```
+
+Both need the annotated data, which is not released (see the main README), so
+without it the committed PDFs and `confusion_matrices.csv` are the record.
+
+## Older figures
+
+The remaining files belong to earlier versions of the manuscript and are kept for
+reference: `ranking`, `modality_recall`, `significance`, `confusion` and `claude_confusion`
+(25 September 2026 version, also produced by `analysis/make_figures.py`),
+`misses_false_alarms` (an early December draft of Figure 3, from
+`analysis/scatter_50_systems.py`), and `superseded_2026-08-28/` (the poster-era figures).

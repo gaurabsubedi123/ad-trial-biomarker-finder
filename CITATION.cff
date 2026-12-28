@@ -4,20 +4,20 @@ title: "Biomarker or not? Automated biomarker detection in Alzheimer's clinical 
 authors:
   - family-names: Subedi
     given-names: Gaurab
-  - family-names: Leisgang Osse
-    given-names: Amanda
+  - family-names: Fonseca
+    given-names: Jorge
+  - family-names: Zhuang
+    given-names: Xiaowei
   - family-names: Hooyman
     given-names: Andrew
-  - family-names: Zhou
-    given-names: Yadi
   - family-names: Kinney
     given-names: Jefferson W.
   - family-names: Cheng
     given-names: Feixiong
   - family-names: Cummings
     given-names: Jeffrey L.
-  - family-names: Fonseca
-    given-names: Jorge
+  - family-names: Leisgang Osse
+    given-names: Amanda
 license: MIT
 repository-code: "https://github.com/gaurabsubedi123/ad-trial-biomarker-finder"
 abstract: >-

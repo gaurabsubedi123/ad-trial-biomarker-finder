@@ -11,7 +11,7 @@
 \node[box, fill=reg, right=of reg] (split) {\textbf{2. Split}\\[3pt] One line per\\outcome measure or\\eligibility criterion};
 \node[box, fill=ai, right=of split] (ai) {\textbf{3. AI triage}\\[3pt] BiomedBERT-large\\asks: is this line\\about a biomarker?};
 \node[box, fill=exp, right=of ai] (exp) {\textbf{4. Flagged}\\[3pt] About 1 in 3\\outcome lines; an\\expert reads and\\annotates each};
-\node[box, fill=out, right=of exp] (rep) {\textbf{5. CTO database}\\[3pt] Pipeline and\\Biomarker\\Observatory reports};
+\node[box, fill=out, right=of exp] (rep) {\textbf{5. BMO database}\\[3pt] Biomarker\\Observatory\\reports};
 \node[box, fill=set, below=of ai, minimum height=14mm, text width=44mm] (set) {\textbf{Not flagged}\\[3pt] About 2 in 3 outcome lines;\\set aside};
 \draw[arr] (reg) -- (split); \draw[arr] (split) -- (ai); \draw[arr] (ai) -- (exp); \draw[arr] (exp) -- (rep);
 \draw[arr] (ai) -- (set);

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "Biomarker or not? Automated biomarker detection in Alzheimer's clinical trial text"
+title: "Biomarker or not? Automated biomarker detection in Alzheimer's interventional clinical trial text"
 authors:
   - family-names: Subedi
     given-names: Gaurab

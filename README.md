@@ -1,4 +1,4 @@
-# Biomarker or not? Automated biomarker detection in Alzheimer's clinical trial text
+# Biomarker or not? Automated biomarker detection in Alzheimer's interventional clinical trial text
 
 Code accompanying the paper of the same title (Subedi et al., submitted to *Alzheimer's & Dementia:
 Translational Research & Clinical Interventions*).
@@ -24,12 +24,12 @@ models), plus a 46-term keyword baseline.
 
 | Experiment | Data | BiomedBERT-large |
 |---|---|---|
-| 1. Held-out test | 341 outcomes from 47 unseen trials (109 biomarker) | 0 missed, 2 false positives; 111 lines flagged (32.6%) |
-| 2. Newer trials | 2,361 outcomes from 268 trials annotated later (780 biomarker) | 43 missed (5.5%), 95 false positives; 832 lines flagged (35.2%) |
+| 1. Held-out test | 341 outcomes from 47 held-out trials (109 biomarker) | 0 missed, 2 false positives; 111 lines flagged (32.6%) |
+| 2. Later-annotated trials | 2,361 outcomes from 268 later-annotated trials (780 biomarker) | 43 missed (5.5%), 95 false positives; 832 lines flagged (35.2%) |
 | 3. Eligibility criteria | 5,987 lines from the same trials (373 biomarker) | 60 missed (16.1%) when trained on outcomes only |
 | 4. Retraining with eligibility criteria | five-fold cross-validation by trial | 33 missed (8.8%), false positives 257 to 33 |
 
-- On the newer trials, six of the seven commercial models missed 88 to 118 biomarker outcomes; one (Grok 4.20,
+- On the later-annotated trials, six of the seven commercial models missed 88 to 118 biomarker outcomes; one (Grok 4.20,
   answering in one step) came within chance of BiomedBERT-large but flagged more non-biomarker lines.
 - In this comparison, biomedical vocabulary seemed to matter more than model size or recency.
 - Most remaining false negatives are digital cognitive tests (for example Cogstate, CANTAB, NIH Toolbox), which an expert

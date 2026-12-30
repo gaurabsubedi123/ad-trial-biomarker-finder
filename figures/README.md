@@ -1,7 +1,7 @@
 # Figures
 
 Figures of the manuscript *Biomarker or not? Automated biomarker detection in Alzheimer's
-clinical trial text* (December 2026 version), each as PDF with a 300 dpi PNG.
+interventional clinical trial text* (December 2026 version), each as PDF with a 300 dpi PNG.
 
 | File | In the paper | Made by |
 |---|---|---|

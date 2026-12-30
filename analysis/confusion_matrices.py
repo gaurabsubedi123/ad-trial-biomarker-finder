@@ -6,7 +6,7 @@ figures/).
 
 Counts are read from the result files, not typed in:
   Exp 1  RUN/outputs/supplement_50/all_50_systems_test.csv   (analysis/supplement_50.py; 341 held-out outcomes)
-  Exp 2  NEW/outcomes_2025def_comparison.csv                  (compare_2025_definition_50.py; 2,361 newer outcome lines)
+  Exp 2  NEW/outcomes_2025def_comparison.csv                  (compare_2025_definition_50.py; 2,361 later-annotated outcome lines)
   Exp 3  NEW/eligibility_2025def_comparison.csv               (same; 5,987 eligibility lines)
   Exp 4  CV/comparison.csv                                    (eligibility_cv_compare.py; same lines, retrained, cross-validated)
 Cells are shaded by their share of the true class (row percentage) on one blue ramp, light to dark.
@@ -62,7 +62,7 @@ exps = [
         int(a.false_negatives),
         int(a.false_positives),
     ),
-    ("Experiment 2: newer-trial outcomes", 780, 1581, int(o.missed), int(o.fp)),
+    ("Experiment 2: later-annotated trials", 780, 1581, int(o.missed), int(o.fp)),
     (
         "Experiment 3: eligibility criteria,\ntrained on outcomes only",
         373,
